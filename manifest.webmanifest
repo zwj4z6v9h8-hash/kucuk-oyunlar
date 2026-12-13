@@ -1,0 +1,2 @@
+{"name":"Küçük oyunlar","short_name":"Küçük oyunlar","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#24414c","theme_color":"#24414c","lang":"tr",
+"icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
