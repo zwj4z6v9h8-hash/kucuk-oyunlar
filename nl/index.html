@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Kleine spelletjes">
+<meta name="theme-color" content="#24414c">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Kleine spelletjes</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#24414c;font-family:Fredoka,"Trebuchet MS",system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:linear-gradient(#8fd3f5,#d6f0fb 62%,#7cc94a 62%,#6bb53f)}
+h1{position:absolute;left:0;right:0;top:70px;margin:0;text-align:center;font-size:110px;color:#c8382a;text-shadow:0 6px 0 #ffffffaa}
+.sun{position:absolute;left:1330px;top:60px;width:140px;height:140px;border-radius:50%;background:#ffd84a;box-shadow:0 0 0 20px #ffd84a44}
+a.card{position:absolute;top:270px;width:400px;height:470px;background:#fff;border-radius:56px;box-shadow:0 14px 0 #0000002a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-decoration:none;color:#3a2618;font-size:46px;font-weight:600}
+a.card:active{transform:translateY(8px);box-shadow:0 6px 0 #0000002a}
+a.card svg{width:280px;height:260px;overflow:visible}
+.c1 svg{animation:bob 3s ease-in-out infinite}.c2 svg{animation:bob 3s -1s ease-in-out infinite}
+.bump{animation:bump .3s ease-in-out infinite alternate}.whl{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}@keyframes bump{to{transform:translateY(-4px)}}@keyframes spin{to{transform:rotate(360deg)}}
+#rot{display:none;position:fixed;inset:0;z-index:10;background:#24414c;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#rot b{font-size:34px}#rot svg{width:150px;height:150px}#rot .ph{transform-origin:60px 54px;animation:turn 2.4s ease-in-out infinite}
+@keyframes turn{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:900px){#rot{display:flex}}
+</style></head><body>
+<div id="stage"><div class="sun"></div><a id="lang" href="../" style="position:absolute;left:40px;top:40px;padding:14px 30px;border-radius:40px;background:#fff;color:#2b6cb0;font-size:36px;font-weight:600;text-decoration:none;box-shadow:0 8px 0 #0000002a;z-index:2">🇹🇷 Türkçe</a><h1>Kleine spelletjes</h1>
+<a class="card c1" href="keuken/?app=1" style="left:110px"><svg viewBox="0 0 200 200"><ellipse cx="100" cy="60" rx="18" ry="30" fill="#fff" opacity=".7"><animate attributeName="cy" values="70;30;70" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="3s" repeatCount="indefinite"/></ellipse><rect x="6" y="104" width="30" height="16" rx="8" fill="#a33024"/><rect x="164" y="104" width="30" height="16" rx="8" fill="#a33024"/><path d="M24 92h152v70q0 22-22 22H46q-22 0-22-22Z" fill="#d9473a"/><ellipse cx="100" cy="92" rx="80" ry="22" fill="#b8352b"/><ellipse cx="100" cy="94" rx="70" ry="16" fill="#e8893a"/><circle cx="80" cy="94" r="7" fill="#f08a24"/><circle cx="118" cy="98" r="6" fill="#7cbf3a"/></svg><span>Keuken</span></a>
+<a class="card c2" href="boerderij/?app=1" style="left:600px"><svg viewBox="0 0 200 180"><path d="M10 70L100 8l90 62v110H10Z" fill="#c8382a"/><path d="M0 74L100 2l100 72" stroke="#fff" stroke-width="10" fill="none" stroke-linejoin="round"/><rect x="62" y="96" width="76" height="84" fill="#8a2a20"/><path d="M62 96l76 84M138 96l-76 84" stroke="#fff" stroke-width="6"/><rect x="62" y="96" width="76" height="84" fill="none" stroke="#fff" stroke-width="6"/><circle cx="100" cy="56" r="16" fill="#fff"/><circle cx="100" cy="56" r="10" fill="#8a2a20"/></svg><span>Boerderij</span></a>
+<a class="card c3" href="garage/?app=1" style="left:1090px"><svg viewBox="0 0 640 340"><g class="bump"><path d="M140 140L210 52H440L525 140Z" fill="#3d8fd6"/><path d="M170 136L225 66H320V136Z" fill="#bfe6f7"/><path d="M340 136V66H430L488 136Z" fill="#bfe6f7"/><rect x="20" y="136" width="600" height="120" rx="44" fill="#3d8fd6"/><rect x="580" y="160" width="34" height="28" rx="10" fill="#ffe27a"/></g><g class="whl"><circle cx="170" cy="270" r="62" fill="#2f2f35"/><circle cx="170" cy="270" r="30" fill="#cfd4da"/><path d="M170 245v50M145 270h50" stroke="#8d949e" stroke-width="9"/></g><g class="whl"><circle cx="470" cy="270" r="62" fill="#2f2f35"/><circle cx="470" cy="270" r="30" fill="#cfd4da"/><path d="M470 245v50M445 270h50" stroke="#8d949e" stroke-width="9"/></g></svg><span>Garage</span></a>
+</div>
+<div id="rot" onclick="this.remove()"><svg viewBox="0 0 120 120"><g class="ph"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#fff" stroke-width="7"/><circle cx="60" cy="84" r="4" fill="#fff"/></g><path d="M18 70a44 44 0 0 1 20-44" fill="none" stroke="#f5c22e" stroke-width="6" stroke-linecap="round"/></svg><b>Draai je telefoon</b></div>
+<script>
+const st=document.getElementById('stage');function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);st.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}addEventListener('resize',fit);fit();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
