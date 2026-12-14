@@ -110,6 +110,23 @@ a.card svg{width:280px;height:260px;overflow:visible}
 .swim{animation:swim 9s ease-in-out infinite}
 @keyframes swim{0%,100%{transform:translateX(-50px)}49%{transform:translateX(50px)}50%{transform:translateX(50px) scaleX(-1)}99%{transform:translateX(-50px) scaleX(-1)}}
 #dishPop .dish.no{filter:grayscale(1);opacity:.4}
+/* ---------- beweging in de spellen ---------- */
+.item.drag:not(.dragging)>svg:first-child{animation:ibob 3.4s ease-in-out infinite}
+.item.drag:nth-child(3n)>svg:first-child{animation-delay:-1.1s}
+.item.drag:nth-child(3n+1)>svg:first-child{animation-delay:-2.3s}
+@keyframes ibob{50%{transform:translateY(-6px) rotate(1.5deg)}}
+.item.nudge>svg:first-child{animation:nudge 1s ease-in-out}
+@keyframes nudge{0%,100%{transform:none}20%{transform:translateY(-26px) scale(1.08)}40%{transform:none}55%{transform:rotate(-10deg)}70%{transform:rotate(9deg)}85%{transform:rotate(-4deg)}}
+.hint{visibility:hidden;animation:ping 1.3s ease-out infinite,hshow 0s 5s forwards}
+@keyframes hshow{to{visibility:visible}}
+.amb{position:absolute;pointer-events:none;z-index:60}
+.ambB{animation:ambX 16s linear forwards}.ambB .bfi{animation:ambW 1.6s ease-in-out infinite}.ambB svg{animation:bwing .18s ease-in-out infinite alternate}
+@keyframes ambX{to{transform:translateX(1760px)}}
+@keyframes ambW{50%{transform:translateY(-40px)}}
+.ambF{animation:gull 11s linear forwards}.ambF svg{animation:flap .5s ease-in-out infinite alternate}
+.ambU i{position:absolute;top:0;border-radius:50%;border:3px solid #ffffffcc;background:#ffffff40;animation:ambUp 6s ease-out forwards;opacity:0}
+@keyframes ambUp{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translate(30px,-560px)}}
+.ambC{animation:ambX 20s linear forwards}.ambC svg{animation:waddle .3s ease-in-out infinite alternate}
 </style></head><body>
 <div id="stage"><div id="scene"></div></div>
 <div id="rot" onclick="this.remove()"><svg viewBox="0 0 120 120"><g class="ph"><rect x="38" y="14" width="44" height="80" rx="9" fill="none" stroke="#fff" stroke-width="7"/><circle cx="60" cy="84" r="4" fill="#fff"/></g><path d="M18 70a44 44 0 0 1 20-44" fill="none" stroke="#f5c22e" stroke-width="6" stroke-linecap="round"/></svg><b>Telefonu yan çevir</b></div>
