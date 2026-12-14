@@ -215,7 +215,8 @@ function toonHulp(){
  blokken.forEach(B=>{B.el.classList.remove('tip','grijs');tekenBlok(B)});
  if(!hulp||!kiezen)return;
  const w=open.map(B=>waardeer(B.kols,rij));
- open.forEach((B,i)=>B.el.classList.add(w[i]>0?'tip':'grijs'));
+ open.forEach((B,i)=>{B.el.classList.add(w[i]>0?'tip':'grijs');const c=B.kols.length;
+  rij.forEach((x,r)=>{const v=B.vakken[r*3+c];v.innerHTML=`<span class="spook" style="display:contents">${svg(SYM[x].k)}</span>`;v.classList.remove('leeg')})});
  blokken.filter(B=>B.kols.length>=3).forEach(B=>B.el.classList.add('grijs'));
 }
 function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.toggle('leeg',!k)})}
