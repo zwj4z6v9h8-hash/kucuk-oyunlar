@@ -155,11 +155,12 @@ druif:'<path d="M50 18q6-12 16-10" stroke="#2f7a1d" stroke-width="5" fill="none"
 meloen:'<path d="M8 40a42 42 0 0 0 84 0Z" fill="#2e9e3a"/><path d="M15 40a35 35 0 0 0 70 0Z" fill="#ff4b5c"/>'+[[35,52],[50,60],[65,52],[43,68],[57,68]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.5" ry="4" fill="#222"/>`).join(''),
 pruim:'<ellipse cx="50" cy="56" rx="30" ry="34" fill="#5b2a9e" stroke="#2c0f55" stroke-width="4"/><path d="M50 24q-2 30 0 62" stroke="#2c0f55" stroke-width="3" fill="none"/><path d="M52 22q14-16 28-8q-12 14-28 8Z" fill="#43b02a"/><ellipse cx="38" cy="44" rx="5" ry="10" fill="#fff5"/>',
 citroen:'<path d="M10 52q4-30 40-32q36 2 40 32q-4 28-40 30q-36-2-40-30Z" fill="#ffe02b" stroke="#c9a400" stroke-width="4"/><path d="M6 52l8-4v8Z M94 52l-8-4v8Z" fill="#c9a400"/><ellipse cx="38" cy="40" rx="10" ry="5" fill="#fff8"/>',
+sinaas:'<circle cx="50" cy="54" r="36" fill="#ff8a1c" stroke="#b85200" stroke-width="4"/><path d="M50 20q4-10 14-12" stroke="#2f7a1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M52 20q16-14 30-4q-14 12-30 4Z" fill="#43b02a"/>'+[[38,44],[60,40],[48,62],[66,60],[34,66]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#d96a00"/>`).join('')+'<ellipse cx="36" cy="40" rx="7" ry="10" fill="#fff6"/>',
 kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 12q18-4 24 8q-16 4-24-8Z" fill="#43b02a"/><circle cx="32" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="68" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="26" cy="64" r="5" fill="#fff9"/><circle cx="62" cy="64" r="5" fill="#fff9"/>',
 };
 const svg=k=>`<svg viewBox="0 0 100 100">${SVG[k]}</svg>`;
 // w = hoe vaak het symbool komt, v = score voor 3 op een lijn
-const SYM=[{k:'bel',w:2,v:120},{k:'ster',w:3,v:60},{k:'zeven',w:3,v:60},{k:'meloen',w:3,v:60},{k:'pruim',w:4,v:40},{k:'citroen',w:5,v:20},{k:'kers',w:5,v:20}];
+const SYM=[{k:'bel',w:2,v:120},{k:'ster',w:3,v:60},{k:'zeven',w:3,v:60},{k:'meloen',w:3,v:60},{k:'pruim',w:4,v:40},{k:'sinaas',w:5,v:20},{k:'citroen',w:5,v:20},{k:'kers',w:5,v:20}];
 const TW=SYM.reduce((a,s)=>a+s.w,0), DRIE_GELIJK=.02, KEUZES=12;
 const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return 0};
 const nieuweRij=()=>{if(Math.random()<DRIE_GELIJK){const s=pick();return[s,s,s]}return[pick(),pick(),pick()]};
