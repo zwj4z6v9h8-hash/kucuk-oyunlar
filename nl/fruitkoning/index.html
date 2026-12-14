@@ -36,8 +36,8 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .lad span{text-align:center;padding:1px 0;font-weight:900;font-size:12px;border-bottom:1px solid #ffffff12;transition:background .2s}
 .lad span.s{color:#ffb35c}.lad span.p{color:#9dff8a;background:#0003}
 .lad span.on{background:var(--gold)!important;color:#3a0d0d!important}
-.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:7px}
-.box{border-radius:10px;text-align:center;padding:5px 3px;font-weight:900}
+.info{display:grid;grid-template-columns:1fr auto 1fr;gap:7px;padding:7px}
+.box{border-radius:10px;text-align:center;padding:5px 3px;font-weight:900;display:flex;flex-direction:column;justify-content:center}
 .extra{background:linear-gradient(#e3172b,#8a0614);border:2px solid var(--gold)}
 .extra small,.score small,.volg small{display:block;font-size:9px;letter-spacing:1px}
 .extra .t{font-size:14px;color:var(--gold)}.extra .n{font-size:22px;color:#fff;text-shadow:0 2px 0 #500;display:block}
@@ -46,9 +46,9 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .score{background:#0a0410;border:2px solid var(--gold2)}
 .score small{color:#ffb35c}
 .score .n{font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2;display:block}
-.volg{background:#fff;border:3px solid var(--gold);color:#5a1030;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px}
-.volg .sym{width:54px;height:54px}
-.volg .sym svg{width:100%;height:100%}
+.volg{background:#fff;border:3px solid var(--gold);color:#5a1030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 8px;min-width:70px}
+.volg .sym{display:flex;flex-direction:column;gap:3px}
+.volg .sym svg{width:clamp(28px,8vw,36px);height:clamp(28px,8vw,36px);background:linear-gradient(#cfd3da,#fff 30%,#fff 70%,#cfd3da);border-radius:6px}
 .volg.nieuw .sym{animation:pop .35s}
 .volg small b{font-size:12px}
 @keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
@@ -56,8 +56,8 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .bon div{border-radius:8px;padding:3px 2px;font-size:10px;background:#2a1440;border:2px solid #b04cff;line-height:1.25;text-align:center;font-weight:900}
 .bon b{display:block;font-size:14px;color:var(--gold)}
 .bon div.on{background:#b04cff;animation:flash .2s 6 alternate}
-.blokken{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;padding:14px 8px 8px}
-.blok{position:relative;background:#0e0814;border:3px solid #3a7bd5;border-radius:10px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;cursor:pointer;transition:box-shadow .25s,border-color .25s,transform .1s,opacity .25s}
+.blokken{display:grid;grid-template-columns:repeat(2,minmax(0,min(170px,26vh)));justify-content:center;gap:12px 8px;padding:14px 8px 8px}
+.blok{position:relative;background:#0e0814;border:3px solid #3a7bd5;border-radius:10px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;cursor:pointer;transition:box-shadow .25s,border-color .25s,transform .1s,opacity .25s}
 .blok .nr{position:absolute;top:-12px;left:-8px;width:22px;height:22px;border-radius:50%;background:#3a7bd5;font-size:13px;display:grid;place-items:center;font-weight:900;z-index:3}
 .blok .bw{position:absolute;top:-12px;right:4px;background:var(--gold);color:#400;border-radius:6px;padding:0 6px;font-size:13px;font-weight:900;z-index:3;opacity:0;transform:scale(.5);transition:.3s}
 .blok .vak{aspect-ratio:1;border-radius:6px;background:linear-gradient(#cfd3da,#fff 30%,#fff 70%,#cfd3da);display:grid;place-items:center}
@@ -67,8 +67,12 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .blok.vol{cursor:default}
 .blok.win{border-color:var(--gold);box-shadow:0 0 18px var(--gold)}
 .blok.win .bw{opacity:1;transform:scale(1)}
-.blok.win .vak svg{animation:pulse .5s infinite alternate}
-.blok.mis{opacity:.45;border-color:#555}
+.blok .vak.hit{box-shadow:inset 0 0 0 3px var(--gold);background:#fff6c2}
+.blok .vak.hit svg{animation:pulse .4s infinite alternate}
+.blok .ster{position:absolute;bottom:-10px;right:-6px;font-size:18px;opacity:0;transition:.3s;z-index:3}.blok.prijs .ster{opacity:1}
+.blok.vol .vak{opacity:.9}
+.kast.bonus .panel{border-color:#ff3df0;box-shadow:inset 0 0 0 2px #a01f9a,0 0 22px #ff3df088}
+
 @keyframes pulse{to{transform:scale(1.15)}}
 .balk{display:grid;grid-template-columns:repeat(4,1fr);background:#06030a;border:2px solid #3a7bd5;border-radius:10px;padding:5px 4px;text-align:center}
 .balk small{display:block;font-size:9px;color:#9fb6e0;letter-spacing:1px}
@@ -86,7 +90,7 @@ button:disabled{filter:grayscale(.7) brightness(.6)}
 </style>
 </head>
 <body>
-<div class="kast">
+<div class="kast" id="kast">
  <div class="top">
   <svg class="crown" viewBox="0 0 100 40"><path d="M8 36L4 8l22 14L50 2l24 20L96 8l-4 28Z" fill="#ffcf3d" stroke="#a8380f" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="24" r="5" fill="#e3172b"/><circle cx="26" cy="28" r="4" fill="#3a7bd5"/><circle cx="74" cy="28" r="4" fill="#3a7bd5"/></svg>
   <div class="logo">FRUITKONING</div>
@@ -94,13 +98,13 @@ button:disabled{filter:grayscale(.7) brightness(.6)}
  </div>
 
  <div class="panel tabel">
-  <div class="pay" id="pay"><div class="h">3 IN EEN BLOK · SCORE</div></div>
+  <div class="pay" id="pay"><div class="h">3 OP EEN LIJN · SCORE</div></div>
   <div class="meter" id="meter"><div class="fill" id="fill"></div></div>
-  <div class="lad" id="lad"><span class="h">TOTALE SCORE</span><span class="h" id="ladh">PUNTEN</span></div>
+  <div class="lad" id="lad"><span class="h">RONDE SCORE</span><span class="h" id="ladh">PUNTEN</span></div>
  </div>
 
  <div class="panel info">
-  <div class="box extra" id="extra"><span class="t">EXTRA RONDE</span><small>BIJ SCORE VAN</small><span class="n">240</span></div>
+  <div class="box extra" id="extra"><span class="t">BONUSRONDE</span><small>ALLES ×2 BIJ</small><span class="n">240</span></div>
   <div class="box volg" id="volg"><div class="sym" id="sym"></div><small>NOG <b id="nog">12</b></small></div>
   <div class="box score"><small>TOTALE SCORE</small><span class="n" id="tot">0</span></div>
   <div class="bon">
@@ -141,31 +145,28 @@ kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-wid
 wild:'<rect x="4" y="18" width="92" height="64" rx="14" fill="#1fa84a" stroke="#ffcf3d" stroke-width="6"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="30" fill="#fff" stroke="#0b5a22" stroke-width="2">WILD</text>'
 };
 const svg=k=>`<svg viewBox="0 0 100 100">${SVG[k]}</svg>`;
-// w = hoe vaak het symbool komt, v = score voor 3 in een blok
-const SYM=[{k:'ster',w:2,v:300},{k:'bel',w:3,v:150},{k:'zeven',w:3,v:120},{k:'druif',w:4,v:80},{k:'meloen',w:4,v:60},{k:'pruim',w:5,v:40},{k:'citroen',w:5,v:30},{k:'kers',w:6,v:20},{k:'wild',w:2,v:0}];
-const WILD=SYM.length-1, TW=SYM.reduce((a,s)=>a+s.w,0);
+// w = hoe vaak het symbool komt, v = score voor 3 op een lijn
+const SYM=[{k:'ster',w:2,v:100},{k:'bel',w:3,v:50},{k:'zeven',w:3,v:40},{k:'druif',w:4,v:30},{k:'meloen',w:4,v:30},{k:'pruim',w:4,v:20},{k:'citroen',w:4,v:20},{k:'kers',w:4,v:10},{k:'wild',w:.6,v:0}];
+const WILD=SYM.length-1, TW=SYM.reduce((a,s)=>a+s.w,0), DRIE_GELIJK=.065, KEUZES=12;
 const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return 0};
-// totale score -> punten (bij inzet 20)
-const LAD=[[1500,3000],[1200,2000],[1000,1000],[800,500],[650,300],[500,200],[350,100],[200,60],[150,40],[100,20]];
+const nieuweRij=()=>{if(Math.random()<DRIE_GELIJK){const s=pick();return[s,s,s]}return[pick(),pick(),pick()]};
+// ronde-score -> keer de inzet
+const PAY=[[1500,100],[800,30],[500,15],[300,8],[200,4],[150,2],[100,1]];
 const BETS=[10,20,40,100];
-
-// blok: wild telt als elk symbool; 3 wilds = ster
-const echte=b=>b.filter(x=>x!==WILD);
-const kanNog=b=>{const n=echte(b);return n.every(x=>x===n[0])};
-const blokScore=b=>{if(b.length<3||!kanNog(b))return 0;const n=echte(b);return n.length?SYM[n[0]].v:SYM[0].v};
+const lijnWaarde=l=>{const n=l.filter(x=>x!==WILD);if(!n.length)return SYM[0].v;return n.every(x=>x===n[0])?SYM[n[0]].v:0};
 
 // ---------- opbouw ----------
 const $=id=>document.getElementById(id);
 for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
 SYM.slice(0,WILD).forEach(s=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b>`;$('pay').appendChild(d)});
-{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg('wild')}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;telt als elk symbool</small></span>`;$('pay').appendChild(d)}
-const ladEls=LAD.map(([s])=>{const a=document.createElement('span'),b=document.createElement('span');a.className='s';b.className='p';a.textContent=s;$('lad').append(a,b);return[a,b]});
-LAD.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(s/1500*100)+'%';$('meter').appendChild(t)});
+[['wild','telt als elk symbool'],['','kolom, rij en schuin tellen'],['','vol blok 9 gelijk: +200']].forEach(([k,t])=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${k?svg(k):''}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;${t}</small></span>`;$('pay').appendChild(d)});
+const ladEls=PAY.map(([s])=>{const a=document.createElement('span'),b=document.createElement('span');a.className='s';b.className='p';a.textContent=s;$('lad').append(a,b);return[a,b]});
+PAY.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(s/1500*100)+'%';$('meter').appendChild(t)});
 const blokken=[];
 for(let b=0;b<4;b++){
  const el=document.createElement('div');el.className='blok';
- el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span>`+'<div class="vak"></div>'.repeat(3);
- el.onclick=()=>plaats(b);$('blokken').appendChild(el);blokken.push({el,vakken:[...el.querySelectorAll('.vak')],inhoud:[]});
+ el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><span class="ster">⭐</span>`+'<div class="vak"></div>'.repeat(9);
+ el.onclick=()=>plaats(b);$('blokken').appendChild(el);blokken.push({el,vakken:[...el.querySelectorAll('.vak')],kols:[],prijs:false});
 }
 
 // ---------- geluid ----------
@@ -176,56 +177,59 @@ const jingle=n=>{[523,659,784,1047,784,1047].slice(0,n).forEach((f,i)=>toon(f,.1
 
 // ---------- staat ----------
 let credits=+(localStorage.getItem('fk_cred')||2000), club=+(localStorage.getItem('fk_club')||0), bi=1;
-let bezig=false, kiezen=false, volgende=null, geplaatst=0, totaal=0, extra=0;
+let bezig=false, kiezen=false, rij=null, keuzes=0, ronde=0, totaal=0, keer=1, bonusGehad=false;
 const bet=()=>BETS[bi];
 const wacht=ms=>new Promise(r=>setTimeout(r,ms));
 function bewaar(){localStorage.setItem('fk_cred',credits);localStorage.setItem('fk_club',club)}
 function toonBalk(win=0){$('cred').textContent=credits;$('inz').textContent=bet();$('club').textContent=club;$('win').textContent=win}
-function toonLadder(){$('ladh').textContent='PUNTEN '+bet();ladEls.forEach(([a,b],i)=>b.textContent=LAD[i][1]*bet()/20)}
+function toonLadder(){$('ladh').textContent='PUNTEN';ladEls.forEach(([a,b],i)=>b.textContent=PAY[i][1]*bet())}
 function zetScore(s){$('tot').textContent=s;$('fill').style.height=Math.min(s,1500)/1500*100+'%';
- const i=LAD.findIndex(([t])=>s>=t);ladEls.forEach(([a,b],j)=>{a.classList.toggle('on',j===i);b.classList.toggle('on',j===i)})}
-function toonBlokken(){blokken.forEach(B=>B.el.classList.toggle('kan',kiezen&&B.inhoud.length<3))}
-function nieuwSymbool(){volgende=pick();$('sym').innerHTML=svg(SYM[volgende].k);$('nog').textContent=12-geplaatst;
+ const i=PAY.findIndex(([t])=>s>=t);ladEls.forEach(([a,b],j)=>{a.classList.toggle('on',j===i);b.classList.toggle('on',j===i)})}
+function toonBlokken(){blokken.forEach(B=>{B.el.classList.toggle('kan',kiezen&&B.kols.length<3);B.el.classList.toggle('vol',B.kols.length>=3)})}
+function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.remove('hit')})}
+function nieuweKeuze(){rij=nieuweRij();$('sym').innerHTML=rij.map(i=>svg(SYM[i].k)).join('');$('nog').textContent=KEUZES-keuzes;
  const v=$('volg');v.classList.remove('nieuw');v.offsetWidth;v.classList.add('nieuw');kiezen=true;toonBlokken()}
-function leegBord(){blokken.forEach(B=>{B.inhoud=[];B.vakken.forEach(v=>v.innerHTML='');B.el.classList.remove('win','mis')});
- ['bon9','bon3','bon4'].forEach(i=>$(i).classList.remove('on'));geplaatst=0}
-toonBalk();toonLadder();zetScore(0);$('sym').innerHTML='';$('nog').textContent=12;
+function leegBord(){blokken.forEach(B=>{B.kols=[];B.prijs=false;tekenBlok(B);B.el.classList.remove('win','prijs')});
+ ['bon9','bon3','bon4'].forEach(i=>$(i).classList.remove('on'));keuzes=0;ronde=0}
+toonBalk();toonLadder();zetScore(0);$('sym').innerHTML='';
 
 // ---------- spelen ----------
-async function start(){
+function start(){
  if(bezig)return;
  if(credits<bet()){$('msg').textContent=credits<BETS[0]?'Geen credits meer: tik op "Credits opnieuw"':'Te weinig credits, verlaag je inzet';return}
  bezig=true;$('bStart').disabled=$('bInzet').disabled=true;
- credits-=bet();bewaar();toonBalk();totaal=0;extra=0;zetScore(0);
- leegBord();$('msg').textContent='Tik op een blok om het symbool te plaatsen';nieuwSymbool();
+ credits-=bet();bewaar();toonBalk();totaal=0;keer=1;bonusGehad=false;$('kast').classList.remove('bonus');zetScore(0);
+ leegBord();$('msg').textContent='Tik op een blok om de kolom te plaatsen';nieuweKeuze();
 }
-function plaats(b){
- if(!kiezen)return;const B=blokken[b];if(B.inhoud.length>=3)return;
- kiezen=false;B.inhoud.push(volgende);B.vakken[B.inhoud.length-1].innerHTML=svg(SYM[volgende].k);geplaatst++;tik();
- if(B.inhoud.length===3){const v=blokScore(B.inhoud);B.el.classList.add(v?'win':'mis');
-  if(v){B.el.querySelector('.bw').textContent='+'+v;jingle(3);zetScore(totaal+tussenScore())}}
- else if(!kanNog(B.inhoud))B.el.classList.add('mis');
- toonBlokken();
- if(geplaatst<12)setTimeout(nieuwSymbool,180);else{$('sym').innerHTML='';$('nog').textContent=0;einde()}
+async function plaats(b){
+ if(!kiezen)return;const B=blokken[b];if(B.kols.length>=3)return;kiezen=false;toonBlokken();
+ B.kols.push(rij);keuzes++;tekenBlok(B);tik();
+ const n=B.kols.length,K=B.kols,c=n-1,lijnen=[[[c,0],[c,1],[c,2]]];
+ if(n===3)lijnen.push([[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,0],[1,1],[2,2]],[[0,2],[1,1],[2,0]]);
+ let sc=0;
+ for(const L of lijnen){const v=lijnWaarde(L.map(([k,r])=>K[k][r]));if(v){sc+=v;L.forEach(([k,r])=>B.vakken[r*3+k].classList.add('hit'))}}
+ if(n===3){const f=K.flat().filter(x=>x!==WILD);if(f.every(x=>x===f[0])){sc+=200;$('bon9').classList.add('on');jingle(6)}}
+ if(sc){sc*=keer;ronde+=sc;B.prijs=true;B.el.classList.add('win','prijs');B.el.querySelector('.bw').textContent='+'+sc;jingle(3);zetScore(totaal+ronde);await wacht(900)}
+ B.el.classList.remove('win');B.vakken.forEach(v=>v.classList.remove('hit'));toonBlokken();
+ if(keuzes<KEUZES)nieuweKeuze();else{$('sym').innerHTML='';$('nog').textContent=0;eindeRonde()}
 }
-const tussenScore=()=>blokken.reduce((a,B)=>a+blokScore(B.inhoud),0);
-async function einde(){
+async function eindeRonde(){
+ await wacht(300);
+ const wins=blokken.filter(B=>B.prijs).length;
+ if(wins===4){ronde*=2;$('bon4').classList.add('on');jingle(6)}else if(wins===3){ronde=Math.round(ronde*1.5);$('bon3').classList.add('on');jingle(5)}
+ totaal+=ronde;zetScore(totaal);
+ if(!bonusGehad&&ronde>=240){bonusGehad=true;keer=2;$('kast').classList.add('bonus');$('msg').textContent='BONUSRONDE! 12 keuzes, alles telt 2x';
+  $('extra').classList.remove('on');$('extra').offsetWidth;$('extra').classList.add('on');jingle(6);await wacht(2000);
+  leegBord();nieuweKeuze();return}
  await wacht(500);
- let sc=tussenScore();const wins=blokken.filter(B=>blokScore(B.inhoud)).length;
- if(wins===4){sc*=2;$('bon4').classList.add('on');jingle(6)}else if(wins===3){sc=Math.round(sc*1.5);$('bon3').classList.add('on');jingle(5)}
- const tel={};let wilds=0;blokken.forEach(B=>B.inhoud.forEach(x=>x===WILD?wilds++:tel[x]=(tel[x]||0)+1));
- if(Math.max(0,...Object.values(tel))+wilds>=9){sc+=200;$('bon9').classList.add('on');jingle(6)}
- totaal+=sc;zetScore(totaal);
- if(sc>=240&&extra<5){extra++;$('msg').textContent='EXTRA RONDE!';$('extra').classList.remove('on');$('extra').offsetWidth;$('extra').classList.add('on');
-  await wacht(1800);leegBord();$('msg').textContent='Extra ronde: plaats weer 12 symbolen';nieuwSymbool();return}
- await wacht(400);
- const rij=LAD.find(([t])=>totaal>=t),punten=rij?rij[1]*bet()/20:0;
+ const p=PAY.find(([t])=>totaal>=t),punten=p?p[1]*bet():0;
  if(punten){
-  $('msg').textContent=`Score ${totaal} = ${punten} punten!`;
+  $('msg').textContent=`Score ${totaal} = ${p[1]}x je inzet: ${punten} punten!`;
   const stap=Math.max(1,Math.round(punten/40));let w=0;
   while(w<punten){w=Math.min(punten,w+stap);toonBalk(w);toon(600+w/punten*600,.03,'square',.03);await wacht(25)}
   credits+=punten;club+=punten;bewaar();toonBalk(punten);
  }else $('msg').textContent=`Score ${totaal}: helaas, minimaal 100 nodig`;
+ $('kast').classList.remove('bonus');
  bezig=false;$('bStart').disabled=$('bInzet').disabled=false;
 }
 
