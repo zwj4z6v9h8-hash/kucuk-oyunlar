@@ -159,7 +159,7 @@ kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-wid
 };
 const svg=k=>`<svg viewBox="0 0 100 100">${SVG[k]}</svg>`;
 // w = hoe vaak het symbool komt, v = score voor 3 op een lijn
-const SYM=[{k:'ster',w:2,v:100},{k:'bel',w:3,v:50},{k:'zeven',w:3,v:40},{k:'druif',w:4,v:30},{k:'meloen',w:4,v:30},{k:'pruim',w:4,v:20},{k:'citroen',w:4,v:20},{k:'kers',w:4,v:20}];
+const SYM=[{k:'bel',w:2,v:120},{k:'ster',w:3,v:60},{k:'zeven',w:3,v:60},{k:'meloen',w:3,v:60},{k:'pruim',w:4,v:40},{k:'citroen',w:5,v:20},{k:'kers',w:5,v:20}];
 const TW=SYM.reduce((a,s)=>a+s.w,0), DRIE_GELIJK=.02, KEUZES=12;
 const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return 0};
 const nieuweRij=()=>{if(Math.random()<DRIE_GELIJK){const s=pick();return[s,s,s]}return[pick(),pick(),pick()]};
