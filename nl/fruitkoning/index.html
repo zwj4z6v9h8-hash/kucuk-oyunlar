@@ -6,75 +6,81 @@
 <meta name="theme-color" content="#14081a">
 <title>Fruitkoning</title>
 <style>
-:root{--gold:#ffcf3d;--gold2:#e0961a;--bg:#14081a;--panel:#3a0d2a;--ink:#fff}
+:root{--gold:#ffcf3d;--gold2:#e0961a;--ink:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:radial-gradient(ellipse at top,#2a0f33,#0b0410 70%);color:var(--ink);font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;min-height:100%}
-body{display:flex;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 8px max(14px,env(safe-area-inset-bottom));user-select:none}
+body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom));user-select:none}
 .kast{width:100%;max-width:500px;display:flex;flex-direction:column;gap:7px}
-.top{position:relative;text-align:center;padding:4px 0 0}
-.logo{display:inline-block;font-size:clamp(28px,8vw,46px);font-weight:900;letter-spacing:2px;color:var(--gold);
+.top{text-align:center}
+.logo{display:inline-block;font-size:clamp(28px,8vw,44px);font-weight:900;letter-spacing:2px;color:var(--gold);
  text-shadow:0 3px 0 #a8380f,0 6px 0 #5c1408,0 0 24px rgba(255,170,40,.6);transform:rotate(-3deg)}
-.crown{display:block;margin:0 auto -10px;width:70px}
+.crown{display:block;margin:0 auto -8px;width:60px}
 .lights{display:flex;justify-content:space-between;padding:0 4px;margin-top:4px}
-.lights i{width:10px;height:10px;border-radius:50%;background:#ffd45a;box-shadow:0 0 8px #ffb300;animation:blink 1.2s infinite}
+.lights i{width:9px;height:9px;border-radius:50%;background:#ffd45a;box-shadow:0 0 8px #ffb300;animation:blink 1.2s infinite}
 .lights i:nth-child(even){animation-delay:.6s}
 @keyframes blink{50%{background:#5a2a10;box-shadow:none}}
 .panel{background:linear-gradient(#4a1236,#2a0820);border:3px solid var(--gold2);border-radius:14px;box-shadow:inset 0 0 0 2px #7a1f50,0 6px 20px #0008}
-.tabel{display:grid;grid-template-columns:1.25fr 34px 1fr;gap:8px;padding:8px}
-.pay,.lad{border-radius:10px;overflow:hidden;font-size:12px}
+.tabel{display:grid;grid-template-columns:1.25fr 26px 1fr;gap:7px;padding:7px}
+.pay,.lad{border-radius:10px;overflow:hidden;font-size:11px}
 .pay{background:#16301a;border:2px solid #4fbf5a}
-.pay div{display:flex;align-items:center;justify-content:space-between;padding:1px 6px;border-bottom:1px solid #ffffff14}
+.pay div{display:flex;align-items:center;justify-content:space-between;padding:0 6px;border-bottom:1px solid #ffffff14}
 .pay div:nth-child(odd){background:#ffffff0a}
 .pay .ic{display:flex;gap:1px}.pay .ic svg{width:15px;height:15px}
 .pay b{color:var(--gold);font-size:12px}
-.pay .h,.lad .h{justify-content:center;font-size:10px;letter-spacing:1px;color:#fff;background:#0006;padding:4px}
-.meter{position:relative;border-radius:10px;background:#0a0410;border:2px solid #7a1f50;overflow:hidden}
+.pay .h,.lad .h{justify-content:center;font-size:9px;letter-spacing:1px;color:#fff;background:#0006;padding:3px}
+.meter{position:relative;border-radius:8px;background:#0a0410;border:2px solid #7a1f50;overflow:hidden}
 .meter .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#fff36b,#ff8a00 50%,#e3172b);transition:height .5s}
 .meter .tick{position:absolute;left:0;right:0;height:1px;background:#ffffff22}
-.lad{background:#3a1410;border:2px solid #ff8a2b;display:grid;grid-template-columns:1fr 1fr}
-.lad .h{grid-column:span 1;display:flex;align-items:center}
-.lad span{text-align:center;padding:0;font-weight:900;font-size:11px;border-bottom:1px solid #ffffff12;transition:background .2s}
+.lad{background:#3a1410;border:2px solid #ff8a2b;display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.lad .h{display:flex;align-items:center;justify-content:center}
+.lad span{text-align:center;padding:1px 0;font-weight:900;font-size:12px;border-bottom:1px solid #ffffff12;transition:background .2s}
 .lad span.s{color:#ffb35c}.lad span.p{color:#9dff8a;background:#0003}
 .lad span.on{background:var(--gold)!important;color:#3a0d0d!important}
-.info{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;padding:8px}
-.box{border-radius:10px;text-align:center;padding:6px 4px;font-weight:900}
+.info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;padding:7px}
+.box{border-radius:10px;text-align:center;padding:5px 3px;font-weight:900}
 .extra{background:linear-gradient(#e3172b,#8a0614);border:2px solid var(--gold)}
-.extra small{display:block;font-size:10px;color:#ffe;letter-spacing:1px}
-.extra .t{font-size:17px;color:var(--gold)}.extra .n{font-size:20px;color:#fff;text-shadow:0 2px 0 #500}
+.extra small,.score small,.volg small{display:block;font-size:9px;letter-spacing:1px}
+.extra .t{font-size:14px;color:var(--gold)}.extra .n{font-size:22px;color:#fff;text-shadow:0 2px 0 #500;display:block}
 .extra.on{animation:flash .25s 8 alternate}
-@keyframes flash{to{filter:brightness(1.8);transform:scale(1.04)}}
+@keyframes flash{to{filter:brightness(1.8);transform:scale(1.05)}}
 .score{background:#0a0410;border:2px solid var(--gold2)}
-.score small{display:block;font-size:10px;letter-spacing:1px;color:#ffb35c}
-.score .n{font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}
-.bon{grid-column:span 2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.bon div{border-radius:8px;padding:4px 2px;font-size:11px;background:#2a1440;border:2px solid #b04cff;line-height:1.25}
-.bon b{display:block;font-size:15px;color:var(--gold)}
+.score small{color:#ffb35c}
+.score .n{font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2;display:block}
+.volg{background:#fff;border:3px solid var(--gold);color:#5a1030;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3px}
+.volg .sym{width:54px;height:54px}
+.volg .sym svg{width:100%;height:100%}
+.volg.nieuw .sym{animation:pop .35s}
+.volg small b{font-size:12px}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.bon{grid-column:span 3;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bon div{border-radius:8px;padding:3px 2px;font-size:10px;background:#2a1440;border:2px solid #b04cff;line-height:1.25;text-align:center;font-weight:900}
+.bon b{display:block;font-size:14px;color:var(--gold)}
 .bon div.on{background:#b04cff;animation:flash .2s 6 alternate}
-.blokken{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}
-.blok{position:relative;background:#0e0814;border:3px solid #3a7bd5;border-radius:10px;padding:4px;transition:box-shadow .3s,border-color .3s}
-.blok .nr{position:absolute;top:-10px;left:-8px;width:22px;height:22px;border-radius:50%;background:#3a7bd5;font-size:13px;display:grid;place-items:center;font-weight:900;z-index:3}
-.blok .bw{position:absolute;top:-10px;right:4px;background:var(--gold);color:#400;border-radius:6px;padding:0 6px;font-size:13px;font-weight:900;z-index:3;opacity:0;transform:scale(.5);transition:.3s}
+.blokken{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;padding:14px 8px 8px}
+.blok{position:relative;background:#0e0814;border:3px solid #3a7bd5;border-radius:10px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;cursor:pointer;transition:box-shadow .25s,border-color .25s,transform .1s,opacity .25s}
+.blok .nr{position:absolute;top:-12px;left:-8px;width:22px;height:22px;border-radius:50%;background:#3a7bd5;font-size:13px;display:grid;place-items:center;font-weight:900;z-index:3}
+.blok .bw{position:absolute;top:-12px;right:4px;background:var(--gold);color:#400;border-radius:6px;padding:0 6px;font-size:13px;font-weight:900;z-index:3;opacity:0;transform:scale(.5);transition:.3s}
+.blok .vak{aspect-ratio:1;border-radius:6px;background:linear-gradient(#cfd3da,#fff 30%,#fff 70%,#cfd3da);display:grid;place-items:center}
+.blok .vak svg{width:84%;height:84%;animation:pop .3s}
+.blok.kan{border-color:#7fd1ff;box-shadow:0 0 12px #3a9dff}
+.blok.kan:active{transform:scale(.97)}
+.blok.vol{cursor:default}
 .blok.win{border-color:var(--gold);box-shadow:0 0 18px var(--gold)}
 .blok.win .bw{opacity:1;transform:scale(1)}
-.rollen{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;position:relative}
-.rollen::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;margin-top:-1px;background:#e3172b;box-shadow:0 0 6px #e3172b;z-index:2;opacity:.85}
-.rol{height:calc(var(--h)*3);overflow:hidden;background:linear-gradient(#cfd3da,#fff 30%,#fff 70%,#cfd3da);border-radius:5px}
-.strip{will-change:transform}
-.strip div{height:var(--h);display:grid;place-items:center}
-.strip svg{width:82%;height:82%}
-.rol.hit .strip div:nth-child(2) svg{animation:pulse .5s infinite alternate}
-@keyframes pulse{to{transform:scale(1.18)}}
-.balk{display:grid;grid-template-columns:repeat(4,1fr);background:#06030a;border:2px solid #3a7bd5;border-radius:10px;padding:6px 4px;text-align:center}
-.balk small{display:block;font-size:10px;color:#9fb6e0;letter-spacing:1px}
-.balk b{font-size:18px;font-variant-numeric:tabular-nums}
+.blok.win .vak svg{animation:pulse .5s infinite alternate}
+.blok.mis{opacity:.45;border-color:#555}
+@keyframes pulse{to{transform:scale(1.15)}}
+.balk{display:grid;grid-template-columns:repeat(4,1fr);background:#06030a;border:2px solid #3a7bd5;border-radius:10px;padding:5px 4px;text-align:center}
+.balk small{display:block;font-size:9px;color:#9fb6e0;letter-spacing:1px}
+.balk b{font-size:17px;font-variant-numeric:tabular-nums}
 .knoppen{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}
-button{font:inherit;font-weight:900;border:0;border-radius:14px;padding:10px 6px;font-size:15px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #0008;transition:transform .08s}
+button{font:inherit;font-weight:900;border:0;border-radius:14px;padding:11px 6px;font-size:15px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #0008;transition:transform .08s}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
 button:disabled{filter:grayscale(.7) brightness(.6)}
 .b-inzet{background:linear-gradient(#5aa0ff,#2350b8)}
 .b-geluid{background:linear-gradient(#c56bff,#6a1fb0)}
-.b-start{background:linear-gradient(#ffe45c,#ff9800);color:#4a1500;font-size:22px;box-shadow:0 5px 0 #8a3b00,0 0 20px #ffb30088}
-.msg{text-align:center;min-height:22px;font-weight:900;color:var(--gold);font-size:16px}
+.b-start{background:linear-gradient(#ffe45c,#ff9800);color:#4a1500;font-size:21px;box-shadow:0 5px 0 #8a3b00,0 0 20px #ffb30088}
+.msg{text-align:center;min-height:20px;font-weight:900;color:var(--gold);font-size:15px}
 .voet{text-align:center;font-size:11px;color:#a58cb0}
 .voet a{color:#d9b8ff}
 </style>
@@ -88,13 +94,14 @@ button:disabled{filter:grayscale(.7) brightness(.6)}
  </div>
 
  <div class="panel tabel">
-  <div class="pay" id="pay"><div class="h">3 OP DE LIJN · SCORE</div></div>
+  <div class="pay" id="pay"><div class="h">3 IN EEN BLOK · SCORE</div></div>
   <div class="meter" id="meter"><div class="fill" id="fill"></div></div>
   <div class="lad" id="lad"><span class="h">TOTALE SCORE</span><span class="h" id="ladh">PUNTEN</span></div>
  </div>
 
  <div class="panel info">
   <div class="box extra" id="extra"><span class="t">EXTRA RONDE</span><small>BIJ SCORE VAN</small><span class="n">240</span></div>
+  <div class="box volg" id="volg"><div class="sym" id="sym"></div><small>NOG <b id="nog">12</b></small></div>
   <div class="box score"><small>TOTALE SCORE</small><span class="n" id="tot">0</span></div>
   <div class="bon">
    <div id="bon9">9 gelijke symbolen<b>+200</b></div>
@@ -130,108 +137,103 @@ druif:'<path d="M50 18q6-12 16-10" stroke="#2f7a1d" stroke-width="5" fill="none"
 meloen:'<path d="M8 40a42 42 0 0 0 84 0Z" fill="#2e9e3a"/><path d="M15 40a35 35 0 0 0 70 0Z" fill="#ff4b5c"/>'+[[35,52],[50,60],[65,52],[43,68],[57,68]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.5" ry="4" fill="#222"/>`).join(''),
 pruim:'<ellipse cx="50" cy="56" rx="30" ry="34" fill="#5b2a9e" stroke="#2c0f55" stroke-width="4"/><path d="M50 24q-2 30 0 62" stroke="#2c0f55" stroke-width="3" fill="none"/><path d="M52 22q14-16 28-8q-12 14-28 8Z" fill="#43b02a"/><ellipse cx="38" cy="44" rx="5" ry="10" fill="#fff5"/>',
 citroen:'<path d="M10 52q4-30 40-32q36 2 40 32q-4 28-40 30q-36-2-40-30Z" fill="#ffe02b" stroke="#c9a400" stroke-width="4"/><path d="M6 52l8-4v8Z M94 52l-8-4v8Z" fill="#c9a400"/><ellipse cx="38" cy="40" rx="10" ry="5" fill="#fff8"/>',
-kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 12q18-4 24 8q-16 4-24-8Z" fill="#43b02a"/><circle cx="32" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="68" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="26" cy="64" r="5" fill="#fff9"/><circle cx="62" cy="64" r="5" fill="#fff9"/>'
+kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 12q18-4 24 8q-16 4-24-8Z" fill="#43b02a"/><circle cx="32" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="68" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="26" cy="64" r="5" fill="#fff9"/><circle cx="62" cy="64" r="5" fill="#fff9"/>',
+wild:'<rect x="4" y="18" width="92" height="64" rx="14" fill="#1fa84a" stroke="#ffcf3d" stroke-width="6"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="30" fill="#fff" stroke="#0b5a22" stroke-width="2">WILD</text>'
 };
 const svg=k=>`<svg viewBox="0 0 100 100">${SVG[k]}</svg>`;
-// gewicht = hoe vaak op de rol, v = score bij 3 op de lijn
-const SYM=[{k:'ster',w:1,v:300},{k:'bel',w:2,v:150},{k:'zeven',w:2,v:120},{k:'druif',w:3,v:80},{k:'meloen',w:4,v:60},{k:'pruim',w:5,v:40},{k:'citroen',w:6,v:30},{k:'kers',w:8,v:20}];
-const KERS=SYM.length-1, TW=SYM.reduce((a,s)=>a+s.w,0);
-const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return KERS};
+// w = hoe vaak het symbool komt, v = score voor 3 in een blok
+const SYM=[{k:'ster',w:2,v:300},{k:'bel',w:3,v:150},{k:'zeven',w:3,v:120},{k:'druif',w:4,v:80},{k:'meloen',w:4,v:60},{k:'pruim',w:5,v:40},{k:'citroen',w:5,v:30},{k:'kers',w:6,v:20},{k:'wild',w:2,v:0}];
+const WILD=SYM.length-1, TW=SYM.reduce((a,s)=>a+s.w,0);
+const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return 0};
 // totale score -> punten (bij inzet 20)
-const LAD=[[1500,6000],[1200,4000],[1000,2500],[800,1600],[600,1000],[450,700],[300,400],[200,250],[120,150],[60,80],[40,50],[30,30],[20,20],[10,10]];
+const LAD=[[1500,3000],[1200,2000],[1000,1000],[800,500],[650,300],[500,200],[350,100],[200,60],[150,40],[100,20]];
 const BETS=[10,20,40,100];
+
+// blok: wild telt als elk symbool; 3 wilds = ster
+const echte=b=>b.filter(x=>x!==WILD);
+const kanNog=b=>{const n=echte(b);return n.every(x=>x===n[0])};
+const blokScore=b=>{if(b.length<3||!kanNog(b))return 0;const n=echte(b);return n.length?SYM[n[0]].v:SYM[0].v};
 
 // ---------- opbouw ----------
 const $=id=>document.getElementById(id);
 for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
-SYM.forEach(s=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b>`;$('pay').appendChild(d)});
-[['kers',30,2],['kers',10,1]].forEach(([k,v,n])=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(k).repeat(n)}<small style="opacity:.6;align-self:center;font-size:10px">&nbsp;links</small></span><b>${v}</b>`;$('pay').appendChild(d)});
+SYM.slice(0,WILD).forEach(s=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b>`;$('pay').appendChild(d)});
+{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg('wild')}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;telt als elk symbool</small></span>`;$('pay').appendChild(d)}
 const ladEls=LAD.map(([s])=>{const a=document.createElement('span'),b=document.createElement('span');a.className='s';b.className='p';a.textContent=s;$('lad').append(a,b);return[a,b]});
-LAD.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(Math.min(s,1500)/1500*100)+'%';$('meter').appendChild(t)});
-
+LAD.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(s/1500*100)+'%';$('meter').appendChild(t)});
 const blokken=[];
 for(let b=0;b<4;b++){
  const el=document.createElement('div');el.className='blok';
- el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><div class="rollen"></div>`;
- const rollen=[];
- for(let r=0;r<3;r++){const rol=document.createElement('div');rol.className='rol';const st=document.createElement('div');st.className='strip';rol.appendChild(st);el.querySelector('.rollen').appendChild(rol);
-  const cur=[pick(),pick(),pick()];st.innerHTML=cur.map(i=>`<div>${svg(SYM[i].k)}</div>`).join('');rollen.push({rol,st,cur})}
- $('blokken').appendChild(el);blokken.push({el,rollen});
+ el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span>`+'<div class="vak"></div>'.repeat(3);
+ el.onclick=()=>plaats(b);$('blokken').appendChild(el);blokken.push({el,vakken:[...el.querySelectorAll('.vak')],inhoud:[]});
 }
-function maat(){const w=blokken[0].rollen[0].rol.clientWidth;document.documentElement.style.setProperty('--h',Math.round(Math.min(w,70,(innerHeight*.32)/6))+'px')}
-addEventListener('resize',maat);maat();
 
 // ---------- geluid ----------
 let ac=null,geluid=true;
 function toon(f,d=.08,t='square',v=.06,w=0){if(!geluid)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}catch(e){}}
-const tik=()=>toon(220,.05,'square',.04);
+const tik=()=>toon(330,.06,'square',.04);
 const jingle=n=>{[523,659,784,1047,784,1047].slice(0,n).forEach((f,i)=>toon(f,.15,'triangle',.08,i*.11))};
 
 // ---------- staat ----------
-let credits=+(localStorage.getItem('fk_cred')||2000), club=+(localStorage.getItem('fk_club')||0), bi=1, busy=false;
+let credits=+(localStorage.getItem('fk_cred')||2000), club=+(localStorage.getItem('fk_club')||0), bi=1;
+let bezig=false, kiezen=false, volgende=null, geplaatst=0, totaal=0, extra=0;
 const bet=()=>BETS[bi];
+const wacht=ms=>new Promise(r=>setTimeout(r,ms));
 function bewaar(){localStorage.setItem('fk_cred',credits);localStorage.setItem('fk_club',club)}
 function toonBalk(win=0){$('cred').textContent=credits;$('inz').textContent=bet();$('club').textContent=club;$('win').textContent=win}
 function toonLadder(){$('ladh').textContent='PUNTEN '+bet();ladEls.forEach(([a,b],i)=>b.textContent=LAD[i][1]*bet()/20)}
 function zetScore(s){$('tot').textContent=s;$('fill').style.height=Math.min(s,1500)/1500*100+'%';
  const i=LAD.findIndex(([t])=>s>=t);ladEls.forEach(([a,b],j)=>{a.classList.toggle('on',j===i);b.classList.toggle('on',j===i)})}
-toonBalk();toonLadder();
-const wacht=ms=>new Promise(r=>setTimeout(r,ms));
+function toonBlokken(){blokken.forEach(B=>B.el.classList.toggle('kan',kiezen&&B.inhoud.length<3))}
+function nieuwSymbool(){volgende=pick();$('sym').innerHTML=svg(SYM[volgende].k);$('nog').textContent=12-geplaatst;
+ const v=$('volg');v.classList.remove('nieuw');v.offsetWidth;v.classList.add('nieuw');kiezen=true;toonBlokken()}
+function leegBord(){blokken.forEach(B=>{B.inhoud=[];B.vakken.forEach(v=>v.innerHTML='');B.el.classList.remove('win','mis')});
+ ['bon9','bon3','bon4'].forEach(i=>$(i).classList.remove('on'));geplaatst=0}
+toonBalk();toonLadder();zetScore(0);$('sym').innerHTML='';$('nog').textContent=12;
 
-// ---------- draaien ----------
-function draaiRol(R,nieuw,duur){
- const h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--h'));
- const tussen=Array.from({length:14+Math.floor(duur/90)},pick);
- const lijst=[...nieuw,...tussen,...R.cur];
- R.st.style.transition='none';R.st.innerHTML=lijst.map(i=>`<div>${svg(SYM[i].k)}</div>`).join('');
- R.st.style.transform=`translateY(${-(lijst.length-3)*h}px)`;R.st.offsetHeight;
- R.st.style.transition=`transform ${duur}ms cubic-bezier(.25,.1,.25,1.06)`;R.st.style.transform='translateY(0)';
- return wacht(duur).then(()=>{R.cur=nieuw;R.st.style.transition='none';R.st.innerHTML=nieuw.map(i=>`<div>${svg(SYM[i].k)}</div>`).join('');R.st.style.transform='none';tik()});
-}
-function blokScore(l){if(l[0]===l[1]&&l[1]===l[2])return SYM[l[0]].v;if(l[0]===KERS&&l[1]===KERS)return 30;if(l[0]===KERS)return 10;return 0}
-
-async function eenSpin(){
- blokken.forEach(B=>{B.el.classList.remove('win');B.rollen.forEach(R=>R.rol.classList.remove('hit'))});
- ['bon9','bon3','bon4'].forEach(i=>$(i).classList.remove('on'));
- const uit=blokken.map(()=>[0,1,2].map(()=>[pick(),pick(),pick()]));
- await Promise.all(blokken.map((B,b)=>Promise.all(B.rollen.map((R,r)=>draaiRol(R,uit[b][r],700+(b*3+r)*170)))));
- let sc=0,wins=0;const tel={};
- blokken.forEach((B,b)=>{const lijn=uit[b].map(c=>c[1]);lijn.forEach(x=>tel[x]=(tel[x]||0)+1);const v=blokScore(lijn);
-  if(v){sc+=v;B.el.querySelector('.bw').textContent='+'+v;B.el.classList.add('win');
-   const n=lijn[0]===lijn[1]&&lijn[1]===lijn[2]?3:(v===30?2:1);B.rollen.slice(0,n).forEach(R=>R.rol.classList.add('hit'))}
-  if(v>=20)wins++});
- if(sc)jingle(Math.min(6,2+wins));
- if(wins===4){sc*=2;$('bon4').classList.add('on')}else if(wins===3){sc=Math.round(sc*1.5);$('bon3').classList.add('on')}
- if(Math.max(...Object.values(tel))>=9){sc+=200;$('bon9').classList.add('on')}
- return sc;
-}
-
+// ---------- spelen ----------
 async function start(){
- if(busy)return;
- if(credits<bet()){$('msg').textContent=credits<BETS[0]?'Geen credits meer — tik op "Credits opnieuw"':'Te weinig credits, verlaag je inzet';return}
- busy=true;$('bStart').disabled=$('bInzet').disabled=true;
- credits-=bet();bewaar();toonBalk();zetScore(0);$('msg').textContent='Draaien…';
- let totaal=0,extra=0;
- while(true){
-  const sc=await eenSpin();totaal+=sc;zetScore(totaal);
-  if(sc>=240&&extra<5){extra++;$('msg').textContent='EXTRA RONDE!';$('extra').classList.remove('on');$('extra').offsetWidth;$('extra').classList.add('on');jingle(6);await wacht(1600);continue}
-  break;
- }
+ if(bezig)return;
+ if(credits<bet()){$('msg').textContent=credits<BETS[0]?'Geen credits meer: tik op "Credits opnieuw"':'Te weinig credits, verlaag je inzet';return}
+ bezig=true;$('bStart').disabled=$('bInzet').disabled=true;
+ credits-=bet();bewaar();toonBalk();totaal=0;extra=0;zetScore(0);
+ leegBord();$('msg').textContent='Tik op een blok om het symbool te plaatsen';nieuwSymbool();
+}
+function plaats(b){
+ if(!kiezen)return;const B=blokken[b];if(B.inhoud.length>=3)return;
+ kiezen=false;B.inhoud.push(volgende);B.vakken[B.inhoud.length-1].innerHTML=svg(SYM[volgende].k);geplaatst++;tik();
+ if(B.inhoud.length===3){const v=blokScore(B.inhoud);B.el.classList.add(v?'win':'mis');
+  if(v){B.el.querySelector('.bw').textContent='+'+v;jingle(3);zetScore(totaal+tussenScore())}}
+ else if(!kanNog(B.inhoud))B.el.classList.add('mis');
+ toonBlokken();
+ if(geplaatst<12)setTimeout(nieuwSymbool,180);else{$('sym').innerHTML='';$('nog').textContent=0;einde()}
+}
+const tussenScore=()=>blokken.reduce((a,B)=>a+blokScore(B.inhoud),0);
+async function einde(){
+ await wacht(500);
+ let sc=tussenScore();const wins=blokken.filter(B=>blokScore(B.inhoud)).length;
+ if(wins===4){sc*=2;$('bon4').classList.add('on');jingle(6)}else if(wins===3){sc=Math.round(sc*1.5);$('bon3').classList.add('on');jingle(5)}
+ const tel={};let wilds=0;blokken.forEach(B=>B.inhoud.forEach(x=>x===WILD?wilds++:tel[x]=(tel[x]||0)+1));
+ if(Math.max(0,...Object.values(tel))+wilds>=9){sc+=200;$('bon9').classList.add('on');jingle(6)}
+ totaal+=sc;zetScore(totaal);
+ if(sc>=240&&extra<5){extra++;$('msg').textContent='EXTRA RONDE!';$('extra').classList.remove('on');$('extra').offsetWidth;$('extra').classList.add('on');
+  await wacht(1800);leegBord();$('msg').textContent='Extra ronde: plaats weer 12 symbolen';nieuwSymbool();return}
+ await wacht(400);
  const rij=LAD.find(([t])=>totaal>=t),punten=rij?rij[1]*bet()/20:0;
  if(punten){
   $('msg').textContent=`Score ${totaal} = ${punten} punten!`;
   const stap=Math.max(1,Math.round(punten/40));let w=0;
   while(w<punten){w=Math.min(punten,w+stap);toonBalk(w);toon(600+w/punten*600,.03,'square',.03);await wacht(25)}
   credits+=punten;club+=punten;bewaar();toonBalk(punten);
- }else $('msg').textContent='Helaas, probeer opnieuw';
- busy=false;$('bStart').disabled=$('bInzet').disabled=false;
+ }else $('msg').textContent=`Score ${totaal}: helaas, minimaal 100 nodig`;
+ bezig=false;$('bStart').disabled=$('bInzet').disabled=false;
 }
 
 $('bStart').onclick=start;
-$('bInzet').onclick=()=>{if(busy)return;bi=(bi+1)%BETS.length;toonBalk();toonLadder();tik()};
+$('bInzet').onclick=()=>{if(bezig)return;bi=(bi+1)%BETS.length;toonBalk();toonLadder();tik()};
 $('bGeluid').onclick=()=>{geluid=!geluid;$('bGeluid').textContent=geluid?'GELUID AAN':'GELUID UIT'};
-$('reset').onclick=e=>{e.preventDefault();if(busy)return;credits=2000;club=0;bewaar();toonBalk();$('msg').textContent='Je hebt weer 2000 credits'};
-addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();start()}});
+$('reset').onclick=e=>{e.preventDefault();if(bezig)return;credits=2000;club=0;bewaar();toonBalk();$('msg').textContent='Je hebt weer 2000 credits'};
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();start()}else if(/^Digit[1-4]$/.test(e.code))plaats(+e.code.slice(5)-1)});
 </script>
 </body>
 </html>
