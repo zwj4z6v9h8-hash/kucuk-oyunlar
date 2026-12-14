@@ -188,7 +188,7 @@ PAY.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.s
 const blokken=[];
 for(let b=0;b<4;b++){
  const el=document.createElement('div');el.className='blok';
- el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><span class="ster">⭐</span><span class="tipl">BESTE</span>`+'<div class="vak"></div>'.repeat(9);
+ el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><span class="ster">⭐</span>`+'<div class="vak"></div>'.repeat(9);
  el.onclick=()=>plaats(b);$('blokken').appendChild(el);blokken.push({el,vakken:[...el.querySelectorAll('.vak')],kols:[],prijs:false});
 }
 
@@ -214,10 +214,8 @@ function toonHulp(){
  const open=blokken.filter(B=>B.kols.length<3);
  blokken.forEach(B=>{B.el.classList.remove('tip','grijs');tekenBlok(B)});
  if(!hulp||!kiezen)return;
- const w=open.map(B=>waardeer(B.kols,rij)),max=Math.max(...w);
- open.forEach((B,i)=>{const c=B.kols.length;rij.forEach((x,r)=>{B.vakken[r*3+c].innerHTML=`<span class="spook" style="display:contents">${svg(SYM[x].k)}</span>`;B.vakken[r*3+c].classList.remove('leeg')});
-  if(max>0&&w[i]===max){B.el.classList.add('tip');const d=scoreNa(B.kols,rij).sc;B.el.querySelector('.tipl').textContent=d?`BESTE +${d*keer}`:'BESTE'}
-  else if(w[i]<=0&&open.length>1)B.el.classList.add('grijs')});
+ const w=open.map(B=>waardeer(B.kols,rij));
+ open.forEach((B,i)=>B.el.classList.add(w[i]>0?'tip':'grijs'));
  blokken.filter(B=>B.kols.length>=3).forEach(B=>B.el.classList.add('grijs'));
 }
 function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.toggle('leeg',!k)})}
