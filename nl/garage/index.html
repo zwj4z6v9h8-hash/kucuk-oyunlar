@@ -224,7 +224,8 @@ const pancake=(c='#e8ad4e')=>`<svg viewBox="0 0 380 200"><ellipse cx="190" cy="1
 /* ---------- podium en schaal ---------- */
 const st=document.getElementById('stage'),sc=document.getElementById('scene'),cap=document.getElementById('cap');
 let scale=1,ox=0,oy=0;
-function fit(){scale=Math.min(innerWidth/1600,innerHeight/900);ox=(innerWidth-1600*scale)/2;oy=(innerHeight-900*scale)/2;st.style.transform=`translate(${ox}px,${oy}px) scale(${scale})`}
+const BM=(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches)?44:0;
+function fit(){scale=Math.min(innerWidth/1600,(innerHeight-BM)/900);ox=(innerWidth-1600*scale)/2;const fr=innerHeight-900*scale;oy=fr/2<BM?Math.max(0,fr-BM):fr/2;st.style.transform=`translate(${ox}px,${oy}px) scale(${scale})`}
 addEventListener('resize',fit);fit();
 const P=e=>({x:(e.clientX-ox)/scale,y:(e.clientY-oy)/scale});
 const rnd=(a,b)=>a+Math.random()*(b-a);
