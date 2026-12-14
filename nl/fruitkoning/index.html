@@ -72,13 +72,35 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .blok .vak.hit svg{animation:pulse .4s infinite alternate}
 .blok .ster{position:absolute;bottom:-10px;right:-6px;font-size:18px;opacity:0;transition:.3s;z-index:3}.blok.prijs .ster{opacity:1}
 .blok.vol .vak{opacity:.9}
+.blok .vak .spook svg{opacity:.35;animation:none}
+.blok.grijs{border-color:#555;box-shadow:none}
+.blok.grijs .vak.leeg{background:#6d6d78}
+.blok.tip{border-color:#5dff7a;box-shadow:0 0 16px #2bd94a}
+.blok .tipl{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);background:#2bd94a;color:#052b0c;border-radius:6px;padding:0 7px;font-size:12px;font-weight:900;z-index:3;display:none;white-space:nowrap}
+.blok.tip .tipl{display:block}
+.klein{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.klein button{padding:8px 4px;font-size:13px;border-radius:10px;background:linear-gradient(#5a4470,#33224a)}
+.klein button.aan{background:linear-gradient(#c56bff,#6a1fb0)}
+.dlg{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:12px}
+.dlg[hidden]{display:none}
+.dlg-in{background:linear-gradient(#4a1236,#2a0820);border:3px solid var(--gold2);border-radius:16px;padding:14px;width:min(420px,100%);max-height:100%;overflow:auto}
+.dlg h2{margin:0 0 4px;color:var(--gold);font-size:22px;text-align:center}
+.dlg p{margin:6px 0;text-align:center;font-size:14px;color:#ffe3f3}
+.prow{display:grid;grid-template-columns:auto 44px 1fr 44px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff18}
+.prow .ic{display:flex;gap:1px}.prow .ic svg{width:24px;height:24px}
+.prow button{padding:0;height:44px;font-size:22px;border-radius:10px;background:linear-gradient(#5aa0ff,#2350b8);box-shadow:0 3px 0 #0008}
+.prow input{width:100%;height:44px;font:inherit;font-weight:900;font-size:18px;text-align:center;border-radius:10px;border:2px solid var(--gold2);background:#0a0410;color:var(--gold)}
+.dlg-k{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dlg-k button{background:linear-gradient(#5a4470,#33224a)}
+.dlg-k button.ok{background:linear-gradient(#ffe45c,#ff9800);color:#4a1500}
+#rtp b{color:var(--gold)}
 .kast.bonus .panel{border-color:#ff3df0;box-shadow:inset 0 0 0 2px #a01f9a,0 0 22px #ff3df088}
 
 @keyframes pulse{to{transform:scale(1.15)}}
 .balk{display:grid;grid-template-columns:repeat(4,1fr);background:#06030a;border:2px solid #3a7bd5;border-radius:10px;padding:5px 4px;text-align:center}
 .balk small{display:block;font-size:9px;color:#9fb6e0;letter-spacing:1px}
 .balk b{font-size:17px;font-variant-numeric:tabular-nums}
-.knoppen{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}
+.knoppen{display:grid;grid-template-columns:1fr 2fr;gap:10px}
 button{font:inherit;font-weight:900;border:0;border-radius:14px;padding:11px 6px;font-size:15px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #0008;transition:transform .08s}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #0008}
 button:disabled{filter:grayscale(.7) brightness(.6)}
@@ -126,11 +148,22 @@ button:disabled{filter:grayscale(.7) brightness(.6)}
  <div class="msg" id="msg">Druk op START</div>
  <div class="knoppen">
   <button class="b-inzet" id="bInzet">INZET</button>
-  <button class="b-geluid" id="bGeluid">GELUID AAN</button>
   <button class="b-start" id="bStart">START</button>
+ </div>
+ <div class="klein">
+  <button id="bHulp" class="aan">HULP AAN</button>
+  <button id="bPrijzen">PRIJZEN</button>
+  <button id="bGeluid" class="aan">GELUID AAN</button>
  </div>
  <div class="voet">Alleen voor de lol: speelgeld, geen echt geld. <a href="#" id="reset">Credits opnieuw</a></div>
 </div>
+<div class="dlg" id="dlg" hidden><div class="dlg-in">
+ <h2>Prijzen instellen</h2>
+ <p>Score voor 3 dezelfde op een lijn</p>
+ <div id="plijst"></div>
+ <p id="rtp"></p>
+ <div class="dlg-k"><button id="pStd">STANDAARD</button><button id="pKlaar" class="ok">KLAAR</button></div>
+</div></div>
 
 <script>
 // ---------- symbolen ----------
@@ -143,35 +176,44 @@ meloen:'<path d="M8 40a42 42 0 0 0 84 0Z" fill="#2e9e3a"/><path d="M15 40a35 35 
 pruim:'<ellipse cx="50" cy="56" rx="30" ry="34" fill="#5b2a9e" stroke="#2c0f55" stroke-width="4"/><path d="M50 24q-2 30 0 62" stroke="#2c0f55" stroke-width="3" fill="none"/><path d="M52 22q14-16 28-8q-12 14-28 8Z" fill="#43b02a"/><ellipse cx="38" cy="44" rx="5" ry="10" fill="#fff5"/>',
 citroen:'<path d="M10 52q4-30 40-32q36 2 40 32q-4 28-40 30q-36-2-40-30Z" fill="#ffe02b" stroke="#c9a400" stroke-width="4"/><path d="M6 52l8-4v8Z M94 52l-8-4v8Z" fill="#c9a400"/><ellipse cx="38" cy="40" rx="10" ry="5" fill="#fff8"/>',
 kers:'<path d="M34 62Q40 30 62 12M66 62Q66 34 62 12" stroke="#2f7a1d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 12q18-4 24 8q-16 4-24-8Z" fill="#43b02a"/><circle cx="32" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="68" cy="70" r="18" fill="#e3172b" stroke="#7a0010" stroke-width="4"/><circle cx="26" cy="64" r="5" fill="#fff9"/><circle cx="62" cy="64" r="5" fill="#fff9"/>',
-wild:'<rect x="4" y="18" width="92" height="64" rx="14" fill="#1fa84a" stroke="#ffcf3d" stroke-width="6"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="30" fill="#fff" stroke="#0b5a22" stroke-width="2">WILD</text>'
 };
 const svg=k=>`<svg viewBox="0 0 100 100">${SVG[k]}</svg>`;
 // w = hoe vaak het symbool komt, v = score voor 3 op een lijn
-const SYM=[{k:'ster',w:2,v:100},{k:'bel',w:3,v:50},{k:'zeven',w:3,v:40},{k:'druif',w:4,v:30},{k:'meloen',w:4,v:30},{k:'pruim',w:4,v:20},{k:'citroen',w:4,v:20},{k:'kers',w:4,v:20},{k:'wild',w:.6,v:0}];
-const WILD=SYM.length-1, TW=SYM.reduce((a,s)=>a+s.w,0), DRIE_GELIJK=.06, KEUZES=12;
+const SYM=[{k:'ster',w:2,v:100},{k:'bel',w:3,v:50},{k:'zeven',w:3,v:40},{k:'druif',w:4,v:30},{k:'meloen',w:4,v:30},{k:'pruim',w:4,v:20},{k:'citroen',w:4,v:20},{k:'kers',w:4,v:20}];
+const STD=SYM.map(s=>s.v), TW=SYM.reduce((a,s)=>a+s.w,0), DRIE_GELIJK=.02, KEUZES=12;
+try{const p=JSON.parse(localStorage.getItem('fk_prijzen'));if(Array.isArray(p)&&p.length===SYM.length)p.forEach((v,i)=>SYM[i].v=Math.max(0,+v||0))}catch(e){}
 const pick=()=>{let r=Math.random()*TW;for(let i=0;i<SYM.length;i++){r-=SYM[i].w;if(r<0)return i}return 0};
 const nieuweRij=()=>{if(Math.random()<DRIE_GELIJK){const s=pick();return[s,s,s]}return[pick(),pick(),pick()]};
 // ronde-score -> keer de inzet
 const PAY=[[1500,100],[800,30],[500,15],[300,8],[200,4],[150,2],[100,1]];
 const BETS=[10,20,40,100];
-const lijnWaarde=l=>{const n=l.filter(x=>x!==WILD);if(!n.length)return SYM[0].v;return n.every(x=>x===n[0])?SYM[n[0]].v:0};
+const lijnWaarde=l=>l[0]===l[1]&&l[1]===l[2]?SYM[l[0]].v:0;
+const LIJNEN=[[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,0],[1,1],[2,2]],[[0,2],[1,1],[2,0]]]; // [kolom,rij]
+// score als kolom in blok komt (direct), plus hoe kansrijk het blok daarna is
+function scoreNa(kols,kol){const K=[...kols,kol],c=K.length-1;let sc=lijnWaarde(kol),kans=0;
+ if(K.length===3){for(const L of LIJNEN)sc+=lijnWaarde(L.map(([k,r])=>K[k][r]));const f=K.flat();if(f.every(x=>x===f[0]))sc+=200}
+ else for(const L of LIJNEN){const vol=L.filter(([k])=>k<=c);if(!vol.some(([k])=>k===c))continue;const v=vol.map(([k,r])=>K[k][r]);
+  if(v.every(x=>x===v[0]))kans+=SYM[v[0]].v*vol.length/3}
+ return{sc,kans}}
+const waardeer=(kols,kol)=>{const r=scoreNa(kols,kol);return r.sc+.4*r.kans};
 
 // ---------- opbouw ----------
 const $=id=>document.getElementById(id);
 for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
-SYM.slice(0,WILD).forEach(s=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b>`;$('pay').appendChild(d)});
-[['wild','telt als elk symbool'],['','kolom, rij en schuin tellen'],['','vol blok 9 gelijk: +200']].forEach(([k,t])=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${k?svg(k):''}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;${t}</small></span>`;$('pay').appendChild(d)});
+function tekenPay(){$('pay').innerHTML='<div class="h">3 OP EEN LIJN · SCORE</div>'+SYM.map(s=>`<div><span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b></div>`).join('')+
+ ['kolom, rij en schuin tellen','vol blok 9 gelijk: +200'].map(t=>`<div><small style="opacity:.75;font-size:9px">${t}</small></div>`).join('')}
+tekenPay();
 const ladEls=PAY.map(([s])=>{const a=document.createElement('span'),b=document.createElement('span');a.className='s';b.className='p';a.textContent=s;$('lad').append(a,b);return[a,b]});
 PAY.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(s/1500*100)+'%';$('meter').appendChild(t)});
 const blokken=[];
 for(let b=0;b<4;b++){
  const el=document.createElement('div');el.className='blok';
- el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><span class="ster">⭐</span>`+'<div class="vak"></div>'.repeat(9);
+ el.innerHTML=`<span class="nr">${b+1}</span><span class="bw">0</span><span class="ster">⭐</span><span class="tipl">BESTE</span>`+'<div class="vak"></div>'.repeat(9);
  el.onclick=()=>plaats(b);$('blokken').appendChild(el);blokken.push({el,vakken:[...el.querySelectorAll('.vak')],kols:[],prijs:false});
 }
 
 // ---------- geluid ----------
-let ac=null,geluid=true;
+let ac=null,geluid=true,hulp=true;
 function toon(f,d=.08,t='square',v=.06,w=0){if(!geluid)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(ac.destination);const s=ac.currentTime+w;o.start(s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}catch(e){}}
 const tik=()=>toon(330,.06,'square',.04);
 const jingle=n=>{[523,659,784,1047,784,1047].slice(0,n).forEach((f,i)=>toon(f,.15,'triangle',.08,i*.11))};
@@ -187,8 +229,18 @@ function toonBalk(win=0){$('cred').textContent=credits;$('inz').textContent=bet(
 function toonLadder(){$('ladh').textContent='PUNTEN';ladEls.forEach(([a,b],i)=>b.textContent=PAY[i][1]*bet())}
 function zetScore(s){$('tot').textContent=s;$('fill').style.height=Math.min(s,1500)/1500*100+'%';
  const i=PAY.findIndex(([t])=>s>=t);ladEls.forEach(([a,b],j)=>{a.classList.toggle('on',j===i);b.classList.toggle('on',j===i)})}
-function toonBlokken(){blokken.forEach(B=>{B.el.classList.toggle('kan',kiezen&&B.kols.length<3);B.el.classList.toggle('vol',B.kols.length>=3)})}
-function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.remove('hit')})}
+function toonBlokken(){blokken.forEach(B=>{B.el.classList.toggle('kan',kiezen&&B.kols.length<3);B.el.classList.toggle('vol',B.kols.length>=3)});toonHulp()}
+function toonHulp(){
+ const open=blokken.filter(B=>B.kols.length<3);
+ blokken.forEach(B=>{B.el.classList.remove('tip','grijs');tekenBlok(B)});
+ if(!hulp||!kiezen)return;
+ const w=open.map(B=>waardeer(B.kols,rij)),max=Math.max(...w);
+ open.forEach((B,i)=>{const c=B.kols.length;rij.forEach((x,r)=>{B.vakken[r*3+c].innerHTML=`<span class="spook" style="display:contents">${svg(SYM[x].k)}</span>`;B.vakken[r*3+c].classList.remove('leeg')});
+  if(max>0&&w[i]===max){B.el.classList.add('tip');const d=scoreNa(B.kols,rij).sc;B.el.querySelector('.tipl').textContent=d?`BESTE +${d*keer}`:'BESTE'}
+  else if(w[i]<=0&&open.length>1)B.el.classList.add('grijs')});
+ blokken.filter(B=>B.kols.length>=3).forEach(B=>B.el.classList.add('grijs'));
+}
+function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.toggle('leeg',!k)})}
 function nieuweKeuze(){rij=nieuweRij();$('sym').innerHTML=rij.map(i=>svg(SYM[i].k)).join('');$('nog').textContent=KEUZES-keuzes;
  const v=$('volg');v.classList.remove('nieuw');v.offsetWidth;v.classList.add('nieuw');kiezen=true;toonBlokken()}
 function leegBord(){blokken.forEach(B=>{B.kols=[];B.prijs=false;tekenBlok(B);B.el.classList.remove('win','prijs')});
@@ -205,14 +257,14 @@ function start(){
 }
 async function plaats(b){
  if(!kiezen)return;const B=blokken[b];if(B.kols.length>=3)return;kiezen=false;toonBlokken();
- B.kols.push(rij);keuzes++;tekenBlok(B);tik();
+ B.kols.push(rij);keuzes++;blokken.forEach(X=>X.el.classList.remove('tip','grijs'));blokken.forEach(tekenBlok);tik();
  const n=B.kols.length,K=B.kols,c=n-1,lijnen=[[[c,0],[c,1],[c,2]]];
- if(n===3)lijnen.push([[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,0],[1,1],[2,2]],[[0,2],[1,1],[2,0]]);
+ if(n===3)lijnen.push(...LIJNEN);
  let sc=0;
  for(const L of lijnen){const v=lijnWaarde(L.map(([k,r])=>K[k][r]));if(v){sc+=v;L.forEach(([k,r])=>B.vakken[r*3+k].classList.add('hit'))}}
- if(n===3){const f=K.flat().filter(x=>x!==WILD);if(f.every(x=>x===f[0])){sc+=200;$('bon9').classList.add('on');jingle(6)}}
+ if(n===3){const f=K.flat();if(f.every(x=>x===f[0])){sc+=200;$('bon9').classList.add('on');jingle(6)}}
  if(sc){sc*=keer;ronde+=sc;B.prijs=true;B.el.classList.add('win','prijs');B.el.querySelector('.bw').textContent='+'+sc;jingle(3);zetScore(totaal+ronde);await wacht(900)}
- B.el.classList.remove('win');B.vakken.forEach(v=>v.classList.remove('hit'));toonBlokken();
+ B.el.classList.remove('win');B.vakken.forEach(v=>v.classList.remove('hit'));
  if(keuzes<KEUZES)nieuweKeuze();else{$('sym').innerHTML='';$('nog').textContent=0;eindeRonde()}
 }
 async function eindeRonde(){
@@ -237,7 +289,32 @@ async function eindeRonde(){
 
 $('bStart').onclick=start;
 $('bInzet').onclick=()=>{if(bezig)return;bi=(bi+1)%BETS.length;toonBalk();toonLadder();tik()};
-$('bGeluid').onclick=()=>{geluid=!geluid;$('bGeluid').textContent=geluid?'GELUID AAN':'GELUID UIT'};
+$('bGeluid').onclick=()=>{geluid=!geluid;$('bGeluid').textContent=geluid?'GELUID AAN':'GELUID UIT';$('bGeluid').classList.toggle('aan',geluid)};
+$('bHulp').onclick=()=>{hulp=!hulp;$('bHulp').textContent=hulp?'HULP AAN':'HULP UIT';$('bHulp').classList.toggle('aan',hulp);toonHulp()};
+
+// ---------- prijzen instellen ----------
+function schatTerug(){ // speelt 6000 rondes met de hulp als strategie
+ const PR=SYM.map(s=>s.v);let w=0,N=6000;
+ const ronde=m=>{const B=[[],[],[],[]];let sc=0;const won=[0,0,0,0];
+  for(let t=0;t<KEUZES;t++){const k=nieuweRij();let bi=-1,bv=-1e9;
+   B.forEach((b,i)=>{if(b.length<3){const v=waardeer(b,k)+Math.random()*.01;if(v>bv){bv=v;bi=i}}});
+   const v=scoreNa(B[bi],k).sc;B[bi].push(k);sc+=v;if(v)won[bi]=1}
+  const n=won.reduce((a,b)=>a+b);if(n===4)sc*=2;else if(n===3)sc*=1.5;return sc*m};
+ for(let i=0;i<N;i++){let s=ronde(1);if(s>=240)s+=ronde(2);const p=PAY.find(([t])=>s>=t);if(p)w+=p[1]}
+ return Math.round(w/N*100)}
+let schatT=0;
+function toonSchatting(){clearTimeout(schatT);$('rtp').textContent='Rekenen…';schatT=setTimeout(()=>{const r=schatTerug();
+ $('rtp').innerHTML=`Als je de hulp volgt krijg je gemiddeld ongeveer <b>${r}%</b> van je inzet terug${r>100?' (je wint meer dan je inzet)':''}.`},250)}
+function bewaarPrijzen(){try{localStorage.setItem('fk_prijzen',JSON.stringify(SYM.map(s=>s.v)))}catch(e){}tekenPay();toonSchatting()}
+function tekenPrijzen(){
+ $('plijst').innerHTML=SYM.map((s,i)=>`<div class="prow"><span class="ic">${svg(s.k).repeat(3)}</span><button data-i="${i}" data-d="-10" aria-label="lager">−</button><input type="number" inputmode="numeric" min="0" max="1000" step="10" id="p${i}" value="${s.v}"><button data-i="${i}" data-d="10" aria-label="hoger">+</button></div>`).join('');
+ $('plijst').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;SYM[i].v=Math.min(1000,Math.max(0,SYM[i].v+ +b.dataset.d));$('p'+i).value=SYM[i].v;bewaarPrijzen()});
+ $('plijst').querySelectorAll('input').forEach((inp,i)=>inp.onchange=()=>{SYM[i].v=Math.min(1000,Math.max(0,Math.round(+inp.value||0)));inp.value=SYM[i].v;bewaarPrijzen()});
+}
+$('bPrijzen').onclick=()=>{if(bezig){$('msg').textContent='Prijzen aanpassen kan na de ronde';return}tekenPrijzen();$('dlg').hidden=false;toonSchatting()};
+$('pKlaar').onclick=()=>{$('dlg').hidden=true};
+$('pStd').onclick=()=>{SYM.forEach((s,i)=>s.v=STD[i]);tekenPrijzen();bewaarPrijzen()};
+$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').hidden=true};
 $('reset').onclick=e=>{e.preventDefault();if(bezig)return;credits=2000;club=0;bewaar();toonBalk();$('msg').textContent='Je hebt weer 2000 credits'};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();start()}else if(/^Digit[1-4]$/.test(e.code))plaats(+e.code.slice(5)-1)});
 </script>
