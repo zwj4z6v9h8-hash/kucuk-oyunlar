@@ -47,7 +47,7 @@ body{display:flex;justify-content:center;padding:max(8px,env(safe-area-inset-top
 .score small{color:#ffb35c}
 .score .n{font-size:30px;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.2;display:block}
 .volg{background:#fff;border:3px solid var(--gold);color:#5a1030;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 8px;min-width:70px}
-.volg .sym{display:flex;flex-direction:column;gap:3px}
+.volg .sym{display:flex;flex-direction:row;gap:3px}
 .volg .sym svg{width:clamp(28px,8vw,36px);height:clamp(28px,8vw,36px);background:linear-gradient(#cfd3da,#fff 30%,#fff 70%,#cfd3da);border-radius:6px}
 .volg.nieuw .sym{animation:pop .35s}
 .volg small b{font-size:12px}
@@ -159,7 +159,7 @@ const lijnWaarde=l=>{const n=l.filter(x=>x!==WILD);if(!n.length)return SYM[0].v;
 const $=id=>document.getElementById(id);
 for(let i=0;i<14;i++)$('lights').appendChild(document.createElement('i'));
 SYM.slice(0,WILD).forEach(s=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${svg(s.k).repeat(3)}</span><b>${s.v}</b>`;$('pay').appendChild(d)});
-[['wild','telt als elk symbool'],['','kolom, rij en schuin tellen'],['','vol blok 9 gelijk: +200']].forEach(([k,t])=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${k?svg(k):''}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;${t}</small></span>`;$('pay').appendChild(d)});
+[['wild','telt als elk symbool'],['','rij, kolom en schuin tellen'],['','vol blok 9 gelijk: +200']].forEach(([k,t])=>{const d=document.createElement('div');d.innerHTML=`<span class="ic">${k?svg(k):''}<small style="opacity:.75;align-self:center;font-size:9px">&nbsp;${t}</small></span>`;$('pay').appendChild(d)});
 const ladEls=PAY.map(([s])=>{const a=document.createElement('span'),b=document.createElement('span');a.className='s';b.className='p';a.textContent=s;$('lad').append(a,b);return[a,b]});
 PAY.forEach(([s])=>{const t=document.createElement('div');t.className='tick';t.style.bottom=(s/1500*100)+'%';$('meter').appendChild(t)});
 const blokken=[];
@@ -186,7 +186,7 @@ function toonLadder(){$('ladh').textContent='PUNTEN';ladEls.forEach(([a,b],i)=>b
 function zetScore(s){$('tot').textContent=s;$('fill').style.height=Math.min(s,1500)/1500*100+'%';
  const i=PAY.findIndex(([t])=>s>=t);ladEls.forEach(([a,b],j)=>{a.classList.toggle('on',j===i);b.classList.toggle('on',j===i)})}
 function toonBlokken(){blokken.forEach(B=>{B.el.classList.toggle('kan',kiezen&&B.kols.length<3);B.el.classList.toggle('vol',B.kols.length>=3)})}
-function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[i%3];v.innerHTML=k?svg(SYM[k[Math.floor(i/3)]].k):'';v.classList.remove('hit')})}
+function tekenBlok(B){B.vakken.forEach((v,i)=>{const k=B.kols[Math.floor(i/3)];v.innerHTML=k?svg(SYM[k[i%3]].k):'';v.classList.remove('hit')})}
 function nieuweKeuze(){rij=nieuweRij();$('sym').innerHTML=rij.map(i=>svg(SYM[i].k)).join('');$('nog').textContent=KEUZES-keuzes;
  const v=$('volg');v.classList.remove('nieuw');v.offsetWidth;v.classList.add('nieuw');kiezen=true;toonBlokken()}
 function leegBord(){blokken.forEach(B=>{B.kols=[];B.prijs=false;tekenBlok(B);B.el.classList.remove('win','prijs')});
@@ -199,7 +199,7 @@ function start(){
  if(credits<bet()){$('msg').textContent=credits<BETS[0]?'Geen credits meer: tik op "Credits opnieuw"':'Te weinig credits, verlaag je inzet';return}
  bezig=true;$('bStart').disabled=$('bInzet').disabled=true;
  credits-=bet();bewaar();toonBalk();totaal=0;keer=1;bonusGehad=false;$('kast').classList.remove('bonus');zetScore(0);
- leegBord();$('msg').textContent='Tik op een blok om de kolom te plaatsen';nieuweKeuze();
+ leegBord();$('msg').textContent='Tik op een blok om de rij te plaatsen';nieuweKeuze();
 }
 async function plaats(b){
  if(!kiezen)return;const B=blokken[b];if(B.kols.length>=3)return;kiezen=false;toonBlokken();
@@ -207,7 +207,7 @@ async function plaats(b){
  const n=B.kols.length,K=B.kols,c=n-1,lijnen=[[[c,0],[c,1],[c,2]]];
  if(n===3)lijnen.push([[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,0],[1,1],[2,2]],[[0,2],[1,1],[2,0]]);
  let sc=0;
- for(const L of lijnen){const v=lijnWaarde(L.map(([k,r])=>K[k][r]));if(v){sc+=v;L.forEach(([k,r])=>B.vakken[r*3+k].classList.add('hit'))}}
+ for(const L of lijnen){const v=lijnWaarde(L.map(([k,r])=>K[k][r]));if(v){sc+=v;L.forEach(([a,b])=>B.vakken[a*3+b].classList.add('hit'))}}
  if(n===3){const f=K.flat().filter(x=>x!==WILD);if(f.every(x=>x===f[0])){sc+=200;$('bon9').classList.add('on');jingle(6)}}
  if(sc){sc*=keer;ronde+=sc;B.prijs=true;B.el.classList.add('win','prijs');B.el.querySelector('.bw').textContent='+'+sc;jingle(3);zetScore(totaal+ronde);await wacht(900)}
  B.el.classList.remove('win');B.vakken.forEach(v=>v.classList.remove('hit'));toonBlokken();
