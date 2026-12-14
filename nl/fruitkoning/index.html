@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#14081a">
 <title>Fruitkoning</title>
+<meta name="claude:search" content="Fruitkoning is een fruitautomaat-spel met speelgeld. Er verschijnt telkens een kolom van drie symbolen die je in een van vier blokken van 3 bij 3 plaatst; drie gelijke op een lijn geven punten, met een bonusronde bij 240. Donkere kast met gouden letters, fruitsymbolen, sterren, bellen en zevens.">
 <style>
 :root{--gold:#ffcf3d;--gold2:#e0961a;--ink:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -176,11 +177,12 @@ const tik=()=>toon(330,.06,'square',.04);
 const jingle=n=>{[523,659,784,1047,784,1047].slice(0,n).forEach((f,i)=>toon(f,.15,'triangle',.08,i*.11))};
 
 // ---------- staat ----------
-let credits=+(localStorage.getItem('fk_cred')||2000), club=+(localStorage.getItem('fk_club')||0), bi=1;
+const lees=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:+v}catch(e){return d}};
+let credits=lees('fk_cred',2000), club=lees('fk_club',0), bi=1;
 let bezig=false, kiezen=false, rij=null, keuzes=0, ronde=0, totaal=0, keer=1, bonusGehad=false;
 const bet=()=>BETS[bi];
 const wacht=ms=>new Promise(r=>setTimeout(r,ms));
-function bewaar(){localStorage.setItem('fk_cred',credits);localStorage.setItem('fk_club',club)}
+function bewaar(){try{localStorage.setItem('fk_cred',credits);localStorage.setItem('fk_club',club)}catch(e){}}
 function toonBalk(win=0){$('cred').textContent=credits;$('inz').textContent=bet();$('club').textContent=club;$('win').textContent=win}
 function toonLadder(){$('ladh').textContent='PUNTEN';ladEls.forEach(([a,b],i)=>b.textContent=PAY[i][1]*bet())}
 function zetScore(s){$('tot').textContent=s;$('fill').style.height=Math.min(s,1500)/1500*100+'%';
