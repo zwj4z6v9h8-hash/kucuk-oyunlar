@@ -26,6 +26,7 @@ for p in sorted((ROOT / "etsy" / "images").glob("*.png")):
     im.save(out, quality=84)
     etsy.append(out)
 
+picker = (ROOT / "src" / "country-picker.html").read_text()
 listing = (ROOT / "etsy" / "listing.md").read_text()
 desc = listing.split("## Description")[1].split("```")[1].strip()
 
@@ -94,8 +95,9 @@ footer{{padding:30px 0 50px;color:var(--mut);font-size:14px}}
 <div class="facts"><div><b>23</b>pagina's PDF, in Letter én A4</div><div><b>12</b>belscripts + 18 tegenwerpingen</div><div><b>$14,99</b>voorgestelde prijs</div></div></div>
 <img src="img/01-hero.jpg" alt="Etsy hero image of the product">
 </div></header>
-<nav><div class="wrap"><a href="#pages">Product</a><a href="#etsy">Etsy-foto's</a><a href="#tracker">Spreadsheet</a><a href="#listing">Listing-tekst</a><a href="#tests">Tests</a><a href="#launch">Lanceren</a></div></nav>
+<nav><div class="wrap"><a href="#land">Kies je land</a><a href="#pages">Product</a><a href="#etsy">Etsy-foto's</a><a href="#tracker">Spreadsheet</a><a href="#listing">Listing-tekst</a><a href="#tests">Tests</a><a href="#launch">Lanceren</a></div></nav>
 <main class="wrap">
+<section id="land"><h2>Kies je land</h2><p class="lead">Zo ziet de koper het keuzemenu: kies een land en de valuta, het printformaat, het voorbeeldscript, de rechten en de klachtroute passen zich aan. De teksten zijn in het Engels, net als het product.</p>{picker}</section>
 <section id="pages"><h2>Het product: alle 23 pagina's</h2><p class="lead">Dit krijgt de koper als PDF. Tik op een pagina om hem groot te bekijken.</p><div class="pages">{pages_html}</div></section>
 <section id="etsy"><h2>De 7 Etsy-productfoto's</h2><p class="lead">Klaar om te uploaden, in 3000×2250 pixels. De eerste is de thumbnail die kopers in de zoekresultaten zien.</p><div class="etsy">{etsy_html}</div></section>
 <section id="tracker"><h2>De spreadsheet</h2><p class="lead">Werkt in Excel en Google Sheets. Getest in LibreOffice met testgegevens: alle formules rekenen correct.</p>
