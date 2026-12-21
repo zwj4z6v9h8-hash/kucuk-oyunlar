@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+:root{--g9:#0b3b2e;--g7:#135c45;--g5:#1f8a63;--g1:#e3f1ea;--g0:#f2f8f5;--gold:#f2b705;--gs:#fff3c4;--ink:#1b1f1d;--ink2:#47524c;--coral:#d9534f;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#333;color:var(--ink)}
+.slide{width:1500px;height:1125px;position:relative;overflow:hidden;margin:0 0 20px}
+h1,h2{font-family:"Inter Display",Inter,sans-serif;letter-spacing:-.025em;line-height:1.02}
+.pg{background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.28),0 6px 14px rgba(0,0,0,.15);border-radius:6px;position:absolute;display:block}
+.pill{display:inline-block;border-radius:40px;padding:12px 26px;font-weight:800;font-size:22px;letter-spacing:.02em}
+.kick{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:20px;color:var(--g5)}
+
+/* 1 hero */
+#s1{background:linear-gradient(135deg,#f2f8f5 0%,#e3f1ea 100%)}
+#s1 .txt{position:absolute;left:90px;top:120px;width:640px}
+#s1 h1{font-size:92px;color:var(--g9);font-weight:800}
+#s1 h1 span{color:var(--g5)}
+#s1 p{font-size:30px;color:var(--ink2);margin-top:28px;line-height:1.35}
+#s1 .feat{margin-top:40px;display:grid;gap:16px}
+#s1 .feat div{font-size:26px;font-weight:700;color:var(--g9);display:flex;gap:14px;align-items:center}
+#s1 .feat b{width:38px;height:38px;border-radius:50%;background:var(--g9);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:20px}
+#s1 .badge{position:absolute;left:90px;bottom:80px;background:var(--gold);color:var(--g9)}
+
+/* 2 inside */
+#s2{background:var(--g9);color:#fff}
+#s2 h2{position:absolute;left:90px;top:70px;font-size:70px;color:#fff}
+#s2 h2 span{color:var(--gold)}
+#s2 .grid{position:absolute;left:90px;right:90px;top:220px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px}
+#s2 .it img{width:100%;border-radius:5px;box-shadow:0 18px 40px rgba(0,0,0,.4);display:block}
+#s2 .it div{margin-top:12px;font-weight:700;font-size:21px;color:#cfe7db;text-align:center}
+
+/* 3 script */
+#s3{background:#fff}
+#s3 .txt{position:absolute;left:90px;top:120px;width:560px}
+#s3 h2{font-size:78px;color:var(--g9);font-weight:800}
+#s3 p{font-size:28px;color:var(--ink2);margin-top:26px;line-height:1.4}
+#s3 .legend{margin-top:40px;display:grid;gap:20px;font-size:24px;font-weight:600}
+#s3 .legend span{display:inline-block;min-width:96px;text-align:center;border-radius:10px;padding:6px 0;font-weight:800;font-size:18px;letter-spacing:.1em;margin-right:16px}
+
+/* 4 objections */
+#s4{background:var(--gs)}
+#s4 h2{position:absolute;left:90px;top:80px;font-size:78px;color:var(--g9);width:620px;font-weight:800}
+#s4 .bub{position:absolute;left:90px;width:610px;border-radius:24px;padding:22px 28px;font-size:25px;line-height:1.35}
+#s4 .them{background:#fff;color:var(--ink2);font-style:italic}
+#s4 .you{background:var(--g9);color:#fff;font-weight:600;margin-left:60px;width:560px}
+#s4 .lab{font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:6px;font-style:normal}
+#s4 .them .lab{color:var(--coral)} #s4 .you .lab{color:var(--gold)}
+
+/* 5 tracker */
+#s5{background:linear-gradient(160deg,#0b3b2e,#135c45)}
+#s5 h2{position:absolute;left:90px;top:70px;font-size:70px;color:#fff;font-weight:800}
+#s5 h2 span{color:var(--gold)}
+#s5 .sub{position:absolute;left:92px;top:160px;font-size:28px;color:#cfe7db}
+#s5 .win{position:absolute;left:90px;right:90px;top:250px;bottom:80px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+#s5 .bar{height:50px;background:#eef1ef;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid #d6dfda}
+#s5 .bar i{width:14px;height:14px;border-radius:50%;background:#d6dfda;display:block}
+#s5 .bar span{margin-left:16px;font-weight:700;color:var(--ink2);font-size:18px}
+#s5 .tabs{display:flex;gap:4px;padding:0 20px;background:#eef1ef;position:absolute;bottom:0;left:0;right:0;height:46px;align-items:center;border-top:1px solid #d6dfda}
+#s5 .tabs b{padding:8px 18px;font-size:16px;color:var(--ink2);font-weight:600;border-radius:6px}
+#s5 .tabs b.on{background:#fff;color:var(--g9);font-weight:800}
+#s5 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:34px 30px 18px}
+#s5 .k{background:var(--g0);border-radius:12px;padding:18px 20px}
+#s5 .k .l{font-size:15px;font-weight:800;color:#7a857f;letter-spacing:.08em;text-transform:uppercase}
+#s5 .k .v{font-family:"Inter Display";font-size:46px;font-weight:800;color:var(--g9);margin-top:6px}
+#s5 table{margin:14px 30px;width:calc(100% - 60px);border-collapse:collapse;font-size:19px}
+#s5 th{background:var(--g5);color:#fff;text-align:left;padding:11px 14px;font-size:16px}
+#s5 td{padding:17px 14px;border-bottom:1px solid #d6dfda}
+#s5 td.c{background:var(--g0);font-weight:800;color:var(--g5)}
+#s5 .st{display:inline-block;padding:3px 12px;border-radius:20px;font-weight:800;font-size:16px}
+#s5 .ok{background:var(--g1);color:var(--g9)} #s5 .due{background:var(--gs);color:#7a5d00}
+
+/* 6 how */
+#s6{background:#fff}
+#s6 h2{position:absolute;left:90px;top:80px;font-size:76px;color:var(--g9);font-weight:800}
+#s6 .steps{position:absolute;left:90px;right:90px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+#s6 .st{background:var(--g0);border-radius:22px;padding:40px 30px;height:540px}
+#s6 .n{width:70px;height:70px;border-radius:50%;background:var(--g9);color:var(--gold);font-weight:800;font-size:32px;display:flex;align-items:center;justify-content:center}
+#s6 .t{font-family:"Inter Display";font-weight:800;font-size:40px;color:var(--g9);margin-top:26px}
+#s6 .d{font-size:27px;color:var(--ink2);margin-top:12px;line-height:1.4}
+#s6 .tm{margin-top:18px;font-weight:800;color:var(--g5);font-size:19px;letter-spacing:.1em}
+#s6 .foot{position:absolute;left:90px;right:90px;bottom:90px;background:var(--gs);border-radius:20px;padding:28px 34px;font-size:27px;color:#5c4600;font-weight:600}
+
+/* 7 formats */
+#s7{background:var(--g0)}
+#s7 h2{position:absolute;left:90px;top:80px;font-size:72px;color:var(--g9);font-weight:800}
+#s7 .cols{position:absolute;left:90px;right:90px;top:240px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+#s7 .c{background:#fff;border-radius:22px;padding:40px 36px;border:2px solid #d6dfda;height:660px}
+#s7 .ic{font-size:64px}
+#s7 .ct{font-family:"Inter Display";font-weight:800;font-size:40px;color:var(--g9);margin:16px 0 12px}
+#s7 ul{list-style:none;font-size:28px;color:var(--ink2);line-height:1.5}
+#s7 li{margin-bottom:10px;padding-left:34px;position:relative}
+#s7 li:before{content:"✓";position:absolute;left:0;color:var(--g5);font-weight:800}
+#s7 .note{position:absolute;left:90px;right:90px;bottom:70px;font-size:20px;color:#7a857f;text-align:center}
+</style></head><body>
+
+<section class="slide" id="s1">
+  <div class="txt">
+    <span class="kick">Talk Your Bills Down</span>
+    <h1 style="margin-top:18px">Lower your internet &amp; phone bill <span>one call at a time.</span></h1>
+    <p>Word-for-word scripts that tell you exactly what to say, even if you hate making phone calls.</p>
+    <div class="feat">
+      <div><b>✓</b>12 word-for-word call scripts</div>
+      <div><b>✓</b>18 comebacks for “no” and upsells</div>
+      <div><b>✓</b>Savings tracker spreadsheet</div>
+    </div>
+  </div>
+  <img class="pg" src="../build/pages/p10.png" style="width:470px;left:930px;top:150px;transform:rotate(7deg)">
+  <img class="pg" src="../build/pages/p15.png" style="width:470px;left:870px;top:170px;transform:rotate(2deg)">
+  <img class="pg" src="../build/pages/p1.png" style="width:500px;left:760px;top:190px;transform:rotate(-5deg)">
+  <span class="pill badge">Instant download · PDF + Google Sheets / Excel</span>
+</section>
+
+<section class="slide" id="s2">
+  <h2>What's inside: <span>23 pages</span> + tracker</h2>
+  <div class="grid">
+    <div class="it"><img src="../build/pages/p5.png"><div>Bill Snapshot worksheet</div></div>
+    <div class="it"><img src="../build/pages/p9.png"><div>Loyalty Review script</div></div>
+    <div class="it"><img src="../build/pages/p10.png"><div>Competitor Match script</div></div>
+    <div class="it"><img src="../build/pages/p11.png"><div>Retention Route script</div></div>
+  </div>
+  <div class="grid" style="top:660px">
+    <div class="it"><img src="../build/pages/p15.png" style="height:330px;object-fit:cover;object-position:top"><div>18 comebacks</div></div>
+    <div class="it"><img src="../build/pages/p17.png" style="height:330px;object-fit:cover;object-position:top"><div>Chat &amp; email templates</div></div>
+    <div class="it"><img src="../build/pages/p18.png" style="height:330px;object-fit:cover;object-position:top"><div>Switch-safely checklists</div></div>
+    <div class="it"><img src="../build/pages/p22.png" style="height:330px;object-fit:cover;object-position:top"><div>Cut-out cheat cards</div></div>
+  </div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="txt">
+    <span class="kick">Word for word</span>
+    <h2 style="margin-top:16px">Know exactly what to say.</h2>
+    <p>Every script shows what you say, what the rep will probably say back, and how to answer. Just fill in your numbers.</p>
+    <div class="legend">
+      <div><span style="background:#0b3b2e;color:#fff">YOU</span>Read it out loud</div>
+      <div><span style="background:#e9ecea;color:#47524c">REP</span>What they'll likely say</div>
+      <div><span style="background:#f2b705;color:#3d2f00">DO</span>Your next move</div>
+      <div><span style="background:#fff3c4;color:#5c4600;border-bottom:3px solid #f2b705">[$ ]</span>Fill in your details</div>
+    </div>
+  </div>
+  <img class="pg" src="../build/pages/p10.png" style="width:700px;left:720px;top:60px;transform:rotate(2deg)">
+</section>
+
+<section class="slide" id="s4">
+  <h2>They said “no”?<br>Now you know what to say.</h2>
+  <div class="bub them" style="top:330px"><span class="lab">They say</span>“That deal is for new customers only.”</div>
+  <div class="bub you" style="top:450px"><span class="lab">You say</span>I understand. But tomorrow I could be a new customer somewhere else. I'd rather stay with you. Can you help me with that?</div>
+  <div class="bub them" style="top:680px"><span class="lab">They say</span>“That's the best price I can offer.”</div>
+  <div class="bub you" style="top:800px"><span class="lab">You say</span>I appreciate you checking. Is there a loyalty or retention team that might have other options?</div>
+  <img class="pg" src="../build/pages/p15.png" style="width:640px;left:790px;top:110px;transform:rotate(3deg)">
+</section>
+
+<section class="slide" id="s5">
+  <h2>Watch your <span>savings add up.</span></h2>
+  <div class="sub">Savings tracker for Google Sheets &amp; Excel: automatic math, and deals about to end are flagged.</div>
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span>Talk-Your-Bills-Down-Savings-Tracker</span></div>
+    <div class="kpis">
+      <div class="k"><div class="l">Saved per month</div><div class="v">$79.00</div></div>
+      <div class="k"><div class="l">Saved per year</div><div class="v">$948.00</div></div>
+      <div class="k"><div class="l">Bills won</div><div class="v">4</div></div>
+      <div class="k"><div class="l">Calls due (30 days)</div><div class="v">1</div></div>
+    </div>
+    <table>
+      <tr><th>Bill</th><th>Old / month</th><th>New / month</th><th>Saved / year</th><th>Call by</th><th>Reminder</th></tr>
+      <tr><td>Home internet</td><td>$89.99</td><td>$64.99</td><td class="c">$300.00</td><td>Dec 1, 2027</td><td><span class="st ok">OK</span></td></tr>
+      <tr><td>Mobile, 2 lines</td><td>$120.00</td><td>$95.00</td><td class="c">$300.00</td><td>Aug 31, 2027</td><td><span class="st ok">OK</span></td></tr>
+      <tr><td>TV package</td><td>$65.00</td><td>$45.00</td><td class="c">$240.00</td><td>Oct 1, 2027</td><td><span class="st ok">OK</span></td></tr>
+      <tr><td>Phone insurance add-on</td><td>$9.00</td><td>$0.00</td><td class="c">$108.00</td><td>–</td><td><span class="st ok">Removed</span></td></tr>
+      <tr><td>Streaming</td><td>$22.99</td><td>–</td><td class="c">–</td><td>Feb 1, 2027</td><td><span class="st due">Call in 12 days</span></td></tr>
+    </table>
+    <div class="tabs"><b>Start Here</b><b class="on">Dashboard</b><b>My Bills</b><b>Call Log</b></div>
+  </div>
+</section>
+
+<section class="slide" id="s6">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><div class="t">Snapshot</div><div class="d">Write down what you pay and what you actually use.</div><div class="tm">10 MIN</div></div>
+    <div class="st"><div class="n">2</div><div class="t">Leverage</div><div class="d">Find 2–3 competitor offers. That's your bargaining chip.</div><div class="tm">10 MIN</div></div>
+    <div class="st"><div class="n">3</div><div class="t">Call</div><div class="d">Pick a script, read it out loud, stay friendly.</div><div class="tm">20–30 MIN</div></div>
+    <div class="st"><div class="n">4</div><div class="t">Lock it in</div><div class="d">Get it in writing, log your savings, set a reminder.</div><div class="tm">5 MIN</div></div>
+  </div>
+  <div class="foot">📵 Hate phone calls? Copy-and-paste <b>chat &amp; email templates</b> are included too.</div>
+</section>
+
+<section class="slide" id="s7">
+  <h2>Print it or use it on screen</h2>
+  <div class="cols">
+    <div class="c"><div class="ic">📄</div><div class="ct">Playbook PDF</div><ul><li>23 pages</li><li>US Letter <b>and</b> A4 sizes</li><li>Print at home or read on any device</li></ul></div>
+    <div class="c"><div class="ic">📊</div><div class="ct">Savings Tracker</div><ul><li>Google Sheets &amp; Excel</li><li>Automatic savings math</li><li>Flags deals about to end</li><li>Call log</li></ul></div>
+    <div class="c"><div class="ic">🌍</div><div class="ct">Made for</div><ul><li>United States</li><li>United Kingdom</li><li>Canada</li><li>Australia</li><li>+ tips that work in most countries</li></ul></div>
+  </div>
+  <div class="note">Digital download. No physical item will be shipped. Not affiliated with any provider. Results vary; no specific savings guaranteed.</div>
+</section>
+</body></html>

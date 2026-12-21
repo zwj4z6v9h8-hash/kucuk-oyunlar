@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk Your Bills Down: productvoorbeeld</title>
+<meta name="claude:search" content="Review page for a digital Etsy product: a 21-page English playbook with call scripts to lower internet and phone bills, plus a savings tracker spreadsheet. Shows the product pages, the Etsy listing images, pricing and launch plan in Dutch. Looks like a product launch brief in deep green and gold.">
+<link rel="artifact-thumbnail" href="img/01-hero.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1a15);--ink:light-dark(#1b1f1d,#e8efe9);--mut:light-dark(#5b6660,#a9b8b0);--card:light-dark(#f2f8f5,#15271f);--line:light-dark(#d6dfda,#284238);--g:#0b3b2e;--g5:light-dark(#1f8a63,#5fd09f);--gold:#f2b705}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--g);color:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center;padding:44px 20px 48px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+.hero p{color:#cfe7db;font-size:18px;margin:0 0 20px;max-width:34em}
+.hero img{width:100%;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:block}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.facts div{border-top:2px solid #2e6d57;padding-top:8px;color:#cfe7db;font-size:14px}
+.facts b{display:block;color:var(--gold);font-size:26px;line-height:1.1}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 20px}
+nav a{flex:none;padding:8px 14px;border-radius:30px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;color:var(--g5)}
+.lead{color:var(--mut);max-width:46em;margin:0 0 22px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.18);border:1px solid var(--line);cursor:zoom-in}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;font-weight:600}
+.etsy{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.etsy img{width:100%;border-radius:10px;display:block;border:1px solid var(--line);cursor:zoom-in}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:20px 22px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p,.card li{color:var(--mut);font-size:15px}
+.big{font-size:40px;font-weight:800;color:var(--g5);line-height:1}
+pre{background:var(--card);border-radius:12px;padding:18px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+button{font:600 15px Inter,sans-serif;background:var(--g);color:#fff;border:0;border-radius:30px;padding:12px 20px;min-height:44px;cursor:pointer}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ol.steps{padding-left:20px} ol.steps li{margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:20px;cursor:zoom-out}
+#zoom img{max-width:min(1100px,100%);width:100%;border-radius:6px}
+#zoom.on{display:flex}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap hero">
+<div><h1>Talk Your Bills Down</h1>
+<p>Een Engelstalig digitaal product voor Etsy: letterlijke belscripts waarmee mensen in de VS, het VK, Canada en Australië hun internet-, mobiele- en tv-rekening omlaag praten. Inclusief een spreadsheet die de besparing bijhoudt.</p>
+<div class="facts"><div><b>23</b>pagina's PDF, in Letter én A4</div><div><b>12</b>belscripts + 18 tegenwerpingen</div><div><b>$14,99</b>voorgestelde prijs</div></div></div>
+<img src="img/01-hero.jpg" alt="Etsy hero image of the product">
+</div></header>
+<nav><div class="wrap"><a href="#land">Kies je land</a><a href="#pages">Product</a><a href="#etsy">Etsy-foto's</a><a href="#tracker">Spreadsheet</a><a href="#listing">Listing-tekst</a><a href="#tests">Tests</a><a href="#launch">Lanceren</a></div></nav>
+<main class="wrap">
+<section id="land"><h2>Kies je land</h2><p class="lead">Zo ziet de koper het keuzemenu: kies een land en de valuta, het printformaat, het voorbeeldscript, de rechten en de klachtroute passen zich aan. De teksten zijn in het Engels, net als het product.</p><!-- Country picker: shown to buyers so the kit matches where they live. Injected into the review page by build/build-showcase.py -->
+<style>
+#cp{background:var(--card);border-radius:18px;padding:22px;display:grid;gap:18px}
+#cp label{font-weight:700;font-size:15px}
+#cp select{font:600 16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:420px}
+#cp select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cp-top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
+.cp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cp-chip{background:var(--bg);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px;font-weight:600}
+.cp-chip b{color:var(--g5)}
+.cp-line{background:var(--g);color:#fff;border-radius:14px;padding:16px 18px;font-size:16px;line-height:1.6}
+.cp-line small{display:block;color:#9fd0b8;font-weight:700;font-size:13px;margin-bottom:4px}
+.cp-line mark{background:#fff3c4;color:#5c4600;border-radius:4px;padding:0 4px;font-weight:700}
+.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.cp-grid{grid-template-columns:1fr}}
+.cp-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cp-box h4{margin:0 0 6px;font-size:16px;color:var(--g5)}
+.cp-box ul{margin:0;padding-left:18px}
+.cp-box li{font-size:15px;margin-bottom:6px}
+.cp-note{font-size:13px;color:var(--mut)}
+</style>
+
+<div id="cp">
+  <div class="cp-top">
+    <div style="flex:1 1 280px">
+      <label for="cp-country">Where do you live?</label><br>
+      <select id="cp-country" aria-describedby="cp-help"></select>
+      <p id="cp-help" class="cp-note" style="margin:6px 0 0">Your scripts, currency and rights adjust to your country.</p>
+    </div>
+    <div class="cp-chips" id="cp-chips" aria-live="polite"></div>
+  </div>
+  <div class="cp-line" id="cp-line"></div>
+  <div class="cp-grid" id="cp-grid"></div>
+  <p class="cp-note" id="cp-foot"></p>
+</div>
+
+<script>
+{
+const C = [
+  {id:'us', flag:'🇺🇸', name:'United States', cur:'$', paper:'US Letter', edition:true,
+   ex:['Example Fiber','500 Mbps','$55','12','$85'],
+   offers:['The FCC National Broadband Map shows which providers serve your address.','Providers must show a “Broadband Facts” label with the full monthly price. Compare those, not the ads.'],
+   rights:['Many internet plans have no contract, so a competitor offer is strong leverage.','Modem/router rental is commonly $10–15 a month. A compatible device of your own can remove it.','Lifeline is a federal discount on phone or internet for eligible low-income households (lifelinesupport.org).'],
+   mobile:'Ask your current carrier for your account number and number transfer PIN, then give both to your new carrier. Don\'t cancel first.',
+   complain:'Complain to the provider in writing first. If that fails, file a consumer complaint with the FCC.'},
+  {id:'gb', flag:'🇬🇧', name:'United Kingdom', cur:'£', paper:'A4', edition:true,
+   ex:['Example Broadband','500 Mbps','£28','24','£45'],
+   offers:['Compare deals on provider websites and comparison sites. Use the price including any announced rises.','Out of contract? Your provider must tell you when your contract ends and what its best deals are.'],
+   rights:['Since 17 January 2025, any in-contract price rise must be shown in pounds and pence before you sign (Ofcom). Inflation-linked rises are banned in new contracts.','A price rise your contract didn\'t set out usually lets you leave without a penalty.','On certain benefits? Ask about a cheaper social tariff.'],
+   mobile:'Free texts: INFO to 85075 (contract end date and exit fees), PAC to 65075 (switch and keep your number), STAC to 75075 (switch without keeping it).',
+   complain:'Complain to the provider first. Not resolved after 8 weeks? Take it to the provider\'s ombudsman (ADR) scheme.'},
+  {id:'ca', flag:'🇨🇦', name:'Canada', cur:'C$', paper:'US Letter', edition:true,
+   ex:['Example Internet','500 Mbps','C$60','12','C$95'],
+   offers:['Compare the big carriers and their cheaper sister (flanker) brands. They\'re good leverage, or a cheaper home.','Loyalty and retention departments are common. Scripts B and C work well.'],
+   rights:['CRTC Wireless Code: new phones must be sold unlocked, and unlocking is free.','Large internet providers follow the CRTC Internet Code, including clear contract terms.'],
+   mobile:'Your new carrier transfers your number. Keep your old plan active until the transfer is done.',
+   complain:'Complain to the provider first. If it isn\'t resolved, contact the CCTS (Commission for Complaints for Telecom-television Services).'},
+  {id:'au', flag:'🇦🇺', name:'Australia', cur:'A$', paper:'A4', edition:true,
+   ex:['Example NBN','NBN 500','A$85','6','A$110'],
+   offers:['Check which technology and plans are available at your address on the NBN Co website, then compare retailers.','NBN speed tiers changed in 2025, so compare current plan names and speeds.'],
+   rights:['Many NBN plans are month-to-month, which makes switching (and competitor offers) easy.','Check you\'re on the right speed tier for your household before paying for more.'],
+   mobile:'Your new provider ports your number. Don\'t cancel the old service first.',
+   complain:'Complain to the provider first. If it isn\'t resolved, contact the Telecommunications Industry Ombudsman (TIO).'},
+  {id:'ie', flag:'🇮🇪', name:'Ireland', cur:'€', paper:'A4', edition:false,
+   ex:['Example Broadband','500 Mbps','€35','12','€60'],
+   offers:['Compare provider websites and comparison sites for your Eircode.','Near the end of your minimum term? That\'s the best moment to call.'],
+   rights:['EU rules: your provider must tell you before your minimum term ends. Afterward you can usually leave with at most one month\'s notice.','Switching broadband? Have your Universal Account Number (UAN) ready.','Since October 2024, ComReg rules give compensation for delayed switching and porting.'],
+   mobile:'Keeping your number is free. Your new provider handles the switch.',
+   complain:'Use the provider\'s complaints process first (see its customer charter). If it isn\'t resolved, contact ComReg.'},
+  {id:'nz', flag:'🇳🇿', name:'New Zealand', cur:'NZ$', paper:'A4', edition:false,
+   ex:['Example Fibre','Fibre 300','NZ$70','12','NZ$95'],
+   offers:['Compare fibre and wireless broadband plans for your address on provider and comparison sites.','About 1 in 10 households switch broadband each year, so providers do compete for you.'],
+   rights:['When you switch, the new provider usually arranges it. Check your final bills for double billing.','On a fixed term? Ask what the early exit fee is before you switch.'],
+   mobile:'Your new provider ports your number. Keep the old plan until it\'s moved.',
+   complain:'Complain to the provider first. If it\'s a member, take it to Telecommunications Dispute Resolution (TDR, free). Otherwise, the Disputes Tribunal.'},
+  {id:'de', flag:'🇩🇪', name:'Germany', cur:'€', paper:'A4', edition:false,
+   ex:['Example DSL','250 Mbit/s','€30','24','€45'],
+   offers:['Compare offers on provider websites and comparison portals for your address.','Many providers make a retention offer (Rückgewinnungsangebot) once you give notice. Script C is common here.'],
+   rights:['Minimum terms are at most 24 months, and providers must also offer a 12-month option.','After the minimum term, you can cancel at any time with one month\'s notice (§ 56 TKG).'],
+   mobile:'Your new provider moves your number. Request the transfer when you switch, and check any fee.',
+   complain:'Complain to the provider first. If it isn\'t resolved, contact the Bundesnetzagentur\'s dispute resolution body (Schlichtungsstelle Telekommunikation).'},
+  {id:'nl', flag:'🇳🇱', name:'Netherlands', cur:'€', paper:'A4', edition:false,
+   ex:['Example Internet','500 Mbit/s','€40','12','€60'],
+   offers:['Compare offers on provider websites and comparison sites for your postcode.','After your initial term, most contracts can be canceled monthly. That makes a competitor offer strong leverage.'],
+   rights:['After the initial contract term, you can cancel at any time with at most one month\'s notice (ACM).','You can usually cancel free of charge if the provider changes terms to your disadvantage.'],
+   mobile:'Your new provider transfers your number. Keep the old plan running until it\'s done.',
+   complain:'Complain to the provider first. If it isn\'t resolved, go to De Geschillencommissie (Telecommunicatie).'},
+  {id:'xx', flag:'🌍', name:'Another country', cur:'', paper:'A4 or US Letter', edition:true,
+   ex:['[Competitor]','[speed / data]','[price]','[months]','[current price]'],
+   offers:['Compare two or three offers available at your address, including the price after any intro period.','The scripts work wherever providers compete for customers.'],
+   rights:['Search “[your country] telecom regulator” for your contract and switching rights.','Ask your provider when your contract ends and what any exit fee is.'],
+   mobile:'Ask your new provider whether you can keep your number, and don\'t cancel the old plan first.',
+   complain:'Complain to the provider in writing first, then contact your national telecom regulator or ombudsman.'}
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sel = $('cp-country');
+sel.innerHTML = C.map(c => `<option value="${c.id}">${c.flag}  ${esc(c.name)}</option>`).join('');
+const list = a => '<ul>' + a.map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+function show(id) {
+  const c = C.find(x => x.id === id) || C[0];
+  const [comp, speed, price, months, cur] = c.ex;
+  $('cp-chips').innerHTML =
+    `<span class="cp-chip">Currency <b>${esc(c.cur || 'your own')}</b></span>` +
+    `<span class="cp-chip">Print size <b>${esc(c.paper)}</b></span>`;
+  $('cp-line').innerHTML = `<small>Your leverage line, Script B</small>“<mark>${esc(comp)}</mark> is offering me <mark>${esc(speed)}</mark> for <mark>${esc(price)}</mark> a month for <mark>${esc(months)}</mark> months. I'm paying <mark>${esc(cur)}</mark>. I'd honestly prefer to stay with you. Can you match it or get close?”`;
+  $('cp-grid').innerHTML =
+    `<div class="cp-box"><h4>Find better offers</h4>${list(c.offers)}</div>` +
+    `<div class="cp-box"><h4>Your rights &amp; local tips</h4>${list(c.rights)}</div>` +
+    `<div class="cp-box"><h4>Switching your phone number</h4>${list([c.mobile])}</div>` +
+    `<div class="cp-box"><h4>If something goes wrong</h4>${list([c.complain])}</div>`;
+  $('cp-foot').textContent = (c.edition ? '' : 'These notes are extra: the current PDF covers the US, UK, Canada and Australia. ') +
+    'Example prices are made up to show the format. Rules change; check official sources. Checked December 2026.';
+  try { localStorage.setItem('tybd-country', c.id); } catch (e) {}
+}
+let start = 'us';
+try { start = localStorage.getItem('tybd-country') || start; } catch (e) {}
+if (!C.some(c => c.id === start)) start = 'us';
+sel.value = start;
+sel.addEventListener('change', () => show(sel.value));
+show(start);
+}
+</script>
+</section>
+<section id="pages"><h2>Het product: alle 23 pagina's</h2><p class="lead">Dit krijgt de koper als PDF. Tik op een pagina om hem groot te bekijken.</p><div class="pages"><figure><img src="img/page-01.jpg" alt="Page 1" loading="lazy"><figcaption>1 · Cover</figcaption></figure><figure><img src="img/page-02.jpg" alt="Page 2" loading="lazy"><figcaption>2 · Start here</figcaption></figure><figure><img src="img/page-03.jpg" alt="Page 3" loading="lazy"><figcaption>3 · Contents</figcaption></figure><figure><img src="img/page-04.jpg" alt="Page 4" loading="lazy"><figcaption>4 · Why calling works</figcaption></figure><figure><img src="img/page-05.jpg" alt="Page 5" loading="lazy"><figcaption>5 · Bill Snapshot</figcaption></figure><figure><img src="img/page-06.jpg" alt="Page 6" loading="lazy"><figcaption>6 · How much do you need?</figcaption></figure><figure><img src="img/page-07.jpg" alt="Page 7" loading="lazy"><figcaption>7 · Leverage Sheet</figcaption></figure><figure><img src="img/page-08.jpg" alt="Page 8" loading="lazy"><figcaption>8 · Reach the right person</figcaption></figure><figure><img src="img/page-09.jpg" alt="Page 9" loading="lazy"><figcaption>9 · Script A</figcaption></figure><figure><img src="img/page-10.jpg" alt="Page 10" loading="lazy"><figcaption>10 · Script B</figcaption></figure><figure><img src="img/page-11.jpg" alt="Page 11" loading="lazy"><figcaption>11 · Script C</figcaption></figure><figure><img src="img/page-12.jpg" alt="Page 12" loading="lazy"><figcaption>12 · Script D</figcaption></figure><figure><img src="img/page-13.jpg" alt="Page 13" loading="lazy"><figcaption>13 · Scripts E &amp; F</figcaption></figure><figure><img src="img/page-14.jpg" alt="Page 14" loading="lazy"><figcaption>14 · Scripts G &amp; H</figcaption></figure><figure><img src="img/page-15.jpg" alt="Page 15" loading="lazy"><figcaption>15 · Comebacks part 1</figcaption></figure><figure><img src="img/page-16.jpg" alt="Page 16" loading="lazy"><figcaption>16 · Comebacks part 2</figcaption></figure><figure><img src="img/page-17.jpg" alt="Page 17" loading="lazy"><figcaption>17 · Chat &amp; email</figcaption></figure><figure><img src="img/page-18.jpg" alt="Page 18" loading="lazy"><figcaption>18 · Switch safely</figcaption></figure><figure><img src="img/page-19.jpg" alt="Page 19" loading="lazy"><figcaption>19 · Country notes</figcaption></figure><figure><img src="img/page-20.jpg" alt="Page 20" loading="lazy"><figcaption>20 · Call Log</figcaption></figure><figure><img src="img/page-21.jpg" alt="Page 21" loading="lazy"><figcaption>21 · Scoreboard &amp; calendar</figcaption></figure><figure><img src="img/page-22.jpg" alt="Page 22" loading="lazy"><figcaption>22 · Cheat cards</figcaption></figure><figure><img src="img/page-23.jpg" alt="Page 23" loading="lazy"><figcaption>23 · Back page</figcaption></figure></div></section>
+<section id="etsy"><h2>De 7 Etsy-productfoto's</h2><p class="lead">Klaar om te uploaden, in 3000×2250 pixels. De eerste is de thumbnail die kopers in de zoekresultaten zien.</p><div class="etsy"><img src="img/01-hero.jpg" alt="Etsy image 1" loading="lazy"><img src="img/02-whats-inside.jpg" alt="Etsy image 2" loading="lazy"><img src="img/03-word-for-word.jpg" alt="Etsy image 3" loading="lazy"><img src="img/04-comebacks.jpg" alt="Etsy image 4" loading="lazy"><img src="img/05-savings-tracker.jpg" alt="Etsy image 5" loading="lazy"><img src="img/06-how-it-works.jpg" alt="Etsy image 6" loading="lazy"><img src="img/07-formats.jpg" alt="Etsy image 7" loading="lazy"></div></section>
+<section id="tracker"><h2>De spreadsheet</h2><p class="lead">Werkt in Excel en Google Sheets. Getest in LibreOffice met testgegevens: alle formules rekenen correct.</p>
+<div class="grid">
+<div class="card"><h3>My Bills</h3><p>Oude en nieuwe prijs per rekening. De besparing per maand en per jaar wordt automatisch berekend, net als de datum waarop je moet bellen.</p></div>
+<div class="card"><h3>Herinneringen</h3><p>Per rekening verschijnt automatisch "OK", "Call in 12 days", "Call now" of "Deal ended: call now", met kleuren.</p></div>
+<div class="card"><h3>Dashboard</h3><p>Totale besparing, aantal gewonnen rekeningen, calls die eraan komen en een grafiek per categorie.</p></div>
+<div class="card"><h3>Call Log</h3><p>Met keuzelijsten: welk script, of het schriftelijk is bevestigd, en wat de volgende stap is.</p></div>
+</div></section>
+<section id="listing"><h2>Etsy-listing</h2><p class="lead">Titel (127 tekens), 13 tags en beschrijving staan klaar in <code>etsy/listing.md</code>. Dit is de beschrijving:</p>
+<p><button id="copy" type="button">Kopieer beschrijving</button> <span id="copied" class="lead"></span></p>
+<pre id="desc">Paying too much for internet and your phone plan? Providers save their best prices for new customers, and most people never ask for a better deal because they don&#x27;t know what to say.
+
+This kit gives you the exact words.
+
+TALK YOUR BILLS DOWN (Internet &amp; Phone Edition) is a step-by-step playbook with word-for-word call scripts, comebacks for when they say &quot;no&quot;, and a savings tracker. Even if you hate making phone calls.
+
+━━━━━━━━━━━━━━━━━━━━
+★ WHAT&#x27;S INCLUDED
+━━━━━━━━━━━━━━━━━━━━
+✔ 23-page Playbook PDF (US Letter AND A4 sizes)
+✔ 12 word-for-word call scripts:
+   • A · The Loyalty Review (friendly first call)
+   • B · The Competitor Match (use a real offer)
+   • C · The Retention Route (strongest option)
+   • D1–D6 · Kill the Fees (equipment rental, price rises, ended promos, late fees, outages, add-ons)
+   • E · Right-size your mobile plan
+   • F · My phone is paid off
+   • G · Shrink the TV package
+✔ Streaming Rotation planner
+✔ &quot;Reach the right person&quot;: phone menus, transfers, dropped calls
+✔ 18 comebacks for when the rep says &quot;no&quot; or pushes an upsell
+✔ Chat &amp; email templates, for people who hate calling
+✔ Bill Snapshot and Leverage worksheets
+✔ &quot;How much do you really need?&quot; internet speed and mobile data guide
+✔ How to switch providers safely (internet + mobile checklists)
+✔ Country notes for the US, UK, Canada and Australia
+✔ Call Log, Savings Scoreboard and yearly Review Calendar
+✔ Cut-out cheat cards to keep by the phone
+✔ BONUS: Savings Tracker spreadsheet for Google Sheets &amp; Excel (automatic savings math, flags deals about to end, dashboard)
+
+━━━━━━━━━━━━━━━━━━━━
+★ HOW IT WORKS
+━━━━━━━━━━━━━━━━━━━━
+1. Snapshot (10 min): write down what you pay and what you use
+2. Leverage (10 min): find 2–3 competitor offers
+3. Call (20–30 min): pick a script and read it out loud
+4. Lock it in (5 min): get it in writing and track your savings
+
+━━━━━━━━━━━━━━━━━━━━
+★ PERFECT FOR
+━━━━━━━━━━━━━━━━━━━━
+• Anyone whose promo price just ended
+• Families trying to cut monthly costs
+• People who feel anxious on the phone with companies
+• A thoughtful gift for students, new homeowners or parents
+
+━━━━━━━━━━━━━━━━━━━━
+★ HOW TO GET YOUR FILES
+━━━━━━━━━━━━━━━━━━━━
+This is an INSTANT DIGITAL DOWNLOAD. No physical item will be shipped.
+After purchase, go to Etsy › You › Purchases and reviews › Download files.
+Print at home, or use it on your phone, tablet or computer.
+The spreadsheet opens in Excel, or in Google Sheets (File › Import).
+
+━━━━━━━━━━━━━━━━━━━━
+★ PLEASE NOTE
+━━━━━━━━━━━━━━━━━━━━
+• Results depend on your provider, plan and location. No specific savings are guaranteed.
+• This guide is independent and not affiliated with any internet, phone or TV provider.
+• Not legal or financial advice.
+• For personal use only. Please don&#x27;t resell or share the files.
+• Because this is a digital product, returns aren&#x27;t possible. If anything is wrong with your files, message me and I&#x27;ll help right away.</pre></section>
+<section id="tests"><h2>Wat er getest is</h2>
+<div class="grid">
+<div class="card"><div class="big">0</div><h3>opmaakfouten</h3><p>Een automatische controle op alle pagina's, in beide formaten: geen tekst buiten de pagina, alle verwijzingen kloppen.</p></div>
+<div class="card"><div class="big">0</div><h3>formulefouten</h3><p>De spreadsheet is doorgerekend met testgegevens voor besparing, totalen, herinneringen en dashboard.</p></div>
+<div class="card"><div class="big">2</div><h3>nagespeelde gesprekken</h3><p>Een aparte AI-tester speelde een strenge Amerikaanse internetprovider en een Britse mobiele provider. De gaten in de scripts zijn gedicht.</p></div>
+<div class="card"><div class="big">dec 2026</div><h3>feiten gecontroleerd</h3><p>De Ofcom-regels, modemhuur in de VS, Lifeline, klachteninstanties per land, Consumer Reports.</p></div>
+</div></section>
+<section id="launch"><h2>Lanceren: wat jij nog moet doen</h2>
+<ol class="steps">
+<li>Bekijk de PDF en de foto's hierboven, en zeg wat je anders wilt.</li>
+<li>Open een Etsy-verkopersaccount (etsy.com/sell).</li>
+<li>Maak een digitale listing: upload de 7 foto's en 3 bestanden, en plak de titel, tags en beschrijving.</li>
+<li>Prijs $14,99, met de eerste 2 weken 30% launch-korting.</li>
+<li>Schrijf je in bij de KvK als je structureel gaat verkopen, en check de btw met een boekhouder.</li>
+<li>Promoot via Pinterest en korte video's. Ideeën staan in LEES-MIJ.md.</li>
+</ol>
+<table><tr><th>Per verkoop van $14,99</th><th></th></tr><tr><td>Etsy-kosten (ongeveer)</td><td>−$2,50</td></tr><tr><td><b>Netto</b></td><td><b>≈ $12,50</b></td></tr><tr><td>2 verkopen per dag</td><td>≈ $750 per maand</td></tr></table>
+<p class="lead" style="margin-top:12px">Rekenvoorbeeld, geen belofte. Alle bestanden staan in de map <code>talk-your-bills-down/</code> op de GitHub-branch <code>claude/beautiful-cray-18djo3</code>.</p>
+</section>
+</main>
+<footer class="wrap">Talk Your Bills Down · productvoorbeeld · gemaakt in december 2026</footer>
+<div id="zoom" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<script>
+{
+const z=document.getElementById('zoom'),zi=z.querySelector('img');
+document.querySelectorAll('figure img,.etsy img').forEach(i=>i.addEventListener('click',()=>{zi.src=i.src;zi.alt=i.alt;z.classList.add('on');z.scrollTop=0}));
+z.addEventListener('click',()=>z.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('desc').textContent);m.textContent='Gekopieerd'}catch(e){m.textContent='Kopiëren lukte niet; selecteer de tekst handmatig.'}});
+}
+</script>
+</body></html>
