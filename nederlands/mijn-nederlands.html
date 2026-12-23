@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mijn Nederlands</title>
+<style>
+:root{color-scheme:light;--blauw:#1c3f94;--diep:#142e6e;--rood:#d9342b;--licht:#eaf0fb;--inkt:#14203d;--goed:#17714a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--inkt);font:18px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:var(--blauw);color:#fff;padding:26px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:25px;line-height:1.1;margin:0 10px 18px}
+aside svg{width:100%;margin-top:auto;flex:none}
+nav{display:grid;gap:4px}
+nav button{background:none;color:#fff;border:0;text-align:left;padding:10px 12px;border-radius:10px;font:inherit;cursor:pointer;line-height:1.2}
+nav button small{display:block;opacity:.8;font-size:14px}
+nav button:hover{background:var(--diep)}nav button[aria-current=page]{background:#fff;color:var(--blauw);font-weight:600}
+main{padding:40px clamp(16px,5vw,72px) 80px;max-width:1000px;width:100%}
+h2{font-size:38px;line-height:1.08;margin:0 0 8px}h3{font-size:22px;margin:32px 0 8px}p{margin:0 0 12px;max-width:66ch}
+.tr{color:#52607f;font-size:16px}
+.knop{background:var(--blauw);color:#fff;border:2px solid var(--blauw);border-radius:12px;padding:11px 22px;font:inherit;font-weight:600;line-height:1.3;cursor:pointer;min-height:48px}
+.knop:hover{background:var(--diep)}.knop.wit{background:#fff;color:var(--blauw)}.knop.wit:hover{background:var(--licht)}
+.knop:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--rood);outline-offset:3px}
+.rij{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.coach{background:var(--licht);border-radius:18px;padding:20px 24px;margin:20px 0}
+.taak{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #cdd8ee}
+.taak b{font-size:20px}.taak p{margin:0}.af{color:var(--goed);font-weight:600}
+.balk{height:10px;background:#d6e0f4;border-radius:9px;overflow:hidden;margin:8px 0 28px}.balk i{display:block;height:100%;background:var(--rood)}
+.tekst{background:var(--licht);border-radius:14px;padding:18px 22px;margin:14px 0;white-space:pre-line;font-size:19px}
+.vraag{font-size:25px;line-height:1.3;font-weight:600;margin:14px 0}
+.opties{display:grid;gap:10px;margin:18px 0;max-width:660px}
+.opties button,.woorden button{border:2px solid #b4c4e6;background:#fff;color:inherit;border-radius:12px;padding:12px 18px;text-align:left;font:inherit;cursor:pointer;min-height:48px}
+.opties button:hover:enabled,.woorden button:hover{border-color:var(--blauw);background:var(--licht)}
+.opties .juist{border-color:var(--goed);background:#e4f5ec;color:inherit}.opties .mis{border-color:var(--rood);background:#fdebea}
+.woorden{display:flex;flex-wrap:wrap;gap:8px;min-height:58px;margin:12px 0}.zin{border-bottom:3px solid var(--blauw)}
+input[type=text],textarea{width:100%;max-width:660px;font:inherit;padding:12px 14px;border:2px solid #8fa5d4;border-radius:12px;color:inherit;background:#fff}textarea{min-height:170px}
+.fb{border-radius:14px;padding:16px 20px;margin:18px 0;background:#e4f5ec}.fb.nee{background:#fdebea}.fb p:last-child,.coach p:last-child{margin:0}
+table{border-collapse:collapse;width:100%}main{overflow-x:auto}td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #cdd8ee;vertical-align:top}
+tr.nu td{background:var(--licht);font-weight:600}
+.meter{display:grid;grid-template-columns:130px minmax(0,1fr) 60px;gap:14px;align-items:center;margin:10px 0}.meter .balk{margin:0;height:18px}
+.groot{font-size:46px;font-weight:700;line-height:1.1}
+@media(max-width:760px){body{display:block}aside{position:static;height:auto;padding:14px}aside svg{display:none}aside h1{margin:0 6px 8px}nav{display:flex;overflow-x:auto}nav button{flex:none}main{padding-top:24px}h2{font-size:32px}.taak{grid-template-columns:1fr}}
+</style></head><body>
+<aside><h1>Mijn Nederlands</h1><nav id="nav"></nav>
+<svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="14" fill="#fff"/><g fill="#1c3f94"><path d="M0 0h46A46 46 0 0 1 0 46zM200 0v46A46 46 0 0 1 154 0zM0 200v-46a46 46 0 0 1 46 46zM200 200h-46a46 46 0 0 1 46-46z"/><path d="M97 104h6v68h-6z"/><path d="M98 168C62 164 50 138 48 112c28 8 46 26 50 56zM102 168c36-4 48-30 50-56-28 8-46 26-50 56z"/></g><path d="M66 40c10 6 16 12 20 22 3-14 8-22 14-30 6 8 11 16 14 30 4-10 10-16 20-22 6 40-6 68-34 68S60 80 66 40z" fill="#d9342b"/><path d="M100 32c-14 26-14 52 0 76 14-24 14-50 0-76z" fill="#b3241d"/></svg></aside>
+<main id="main" tabindex="-1"></main>
+<input type="file" id="bestand" accept=".json" hidden>
+<script>
+'use strict';
+/* ---------- INHOUD. Bij meerkeuze staat het goede antwoord altijd vooraan; het programma schudt. ---------- */
+const TEST={
+lezen:[
+{lv:1,k:'kies',t:'Hallo, ik ben Elif. Ik woon in Utrecht. Ik heb twee kinderen: een zoon en een dochter.',q:'Hoeveel kinderen heeft Elif?',o:['Twee','Een','Drie']},
+{lv:1,k:'kies',t:'BAKKERIJ DE HOEK\nMaandag: gesloten\nDinsdag t/m vrijdag: 8.00 – 17.30 uur\nZaterdag: 8.00 – 16.00 uur',q:'Wanneer kun je hier geen brood kopen?',o:['Op maandag','Op dinsdag','Op zaterdagochtend']},
+{lv:1,k:'kies',t:'Hoi Sara,\nIk ben om 6 uur thuis. Wil jij melk en eieren kopen? De kaas is er nog.\nTot straks!',q:'Wat moet Sara kopen?',o:['Melk en eieren','Melk en kaas','Eieren en kaas']},
+{lv:1,k:'kies',t:'De lift is kapot. Neem de trap.',q:'Wat moet je doen?',o:['Met de trap gaan','Met de lift gaan','Buiten wachten']},
+{lv:2,k:'kies',t:'Beste ouders,\nVolgende week donderdag gaan we met groep 4 naar het museum. We vertrekken om 9.00 uur en zijn om 14.30 uur terug. Geef uw kind een lunch mee. Geld is niet nodig.',q:'Wat moet het kind meenemen?',o:['Eten','Geld','Een boek']},
+{lv:2,k:'kies',t:'Uw pakket is vandaag niet bezorgd, omdat er niemand thuis was. Morgen komen wij nog een keer. Bent u dan ook niet thuis? Dan kunt u het pakket vanaf vrijdag ophalen bij de supermarkt.',q:'Wat gebeurt er morgen?',o:['De bezorger komt weer','Het pakket ligt in de supermarkt','Het pakket gaat terug']},
+{lv:2,k:'kies',t:'Vroeger werkte Marta in een restaurant. Dat vond ze leuk, maar ze moest vaak \'s avonds werken. Daarom zocht ze een andere baan. Nu werkt ze overdag in een winkel.',q:'Waarom heeft Marta een andere baan?',o:['Ze werkte te vaak \'s avonds','Ze vond het werk niet leuk','Het restaurant ging dicht']},
+{lv:2,k:'kies',t:'Neem dit medicijn drie keer per dag, na het eten. Drink er een glas water bij. Heeft u na vijf dagen nog pijn? Bel dan de huisarts.',q:'Wanneer moet je de huisarts bellen?',o:['Als je na vijf dagen nog pijn hebt','Als je drie keer hebt gegeten','Voor je het medicijn neemt']}],
+luisteren:[
+{lv:1,k:'kies',h:'Goedemorgen. Mijn naam is Peter de Vries. Ik kom uit Rotterdam.',q:'Waar komt Peter vandaan?',o:['Uit Rotterdam','Uit Amsterdam','Uit Utrecht']},
+{lv:1,k:'kies',h:'De trein naar Den Haag vertrekt om kwart over negen.',q:'Hoe laat vertrekt de trein?',o:['9.15 uur','8.45 uur','9.30 uur']},
+{lv:1,k:'kies',h:'Dat is dan twaalf euro vijftig, alstublieft.',q:'Hoeveel moet je betalen?',o:['€ 12,50','€ 20,50','€ 12,15']},
+{lv:1,k:'kies',h:'Ik wil graag een kopje thee, zonder suiker.',q:'Wat wil de persoon?',o:['Thee zonder suiker','Thee met suiker','Koffie zonder suiker']},
+{lv:2,k:'kies',h:'Goedemiddag, met de tandarts. U heeft morgen een afspraak om tien uur, maar de tandarts is ziek. Kunt u ook donderdag om elf uur komen?',q:'Wat is de nieuwe afspraak?',o:['Donderdag om elf uur','Morgen om tien uur','Donderdag om tien uur']},
+{lv:2,k:'kies',h:'Gisteren wilde ik met de fiets naar mijn werk gaan, maar het regende hard. Toen heb ik toch maar de bus genomen.',q:'Hoe ging de persoon naar het werk?',o:['Met de bus','Met de fiets','Lopend']},
+{lv:2,k:'kies',h:'Ga hier rechtdoor tot het stoplicht. Daar gaat u naar links. Het postkantoor is naast de apotheek.',q:'Waar is het postkantoor?',o:['Naast de apotheek','Naast het stoplicht','Tegenover de apotheek']},
+{lv:2,k:'kies',h:'Ik vind deze jas mooi, maar hij is te klein. Heeft u hem ook een maat groter? De kleur is goed.',q:'Wat is het probleem met de jas?',o:['Hij is te klein','Hij is te duur','De kleur is niet mooi']}],
+schrijven:[
+{lv:1,k:'schrijf',q:'Schrijf vier zinnen over jezelf: je naam, je land, waar je woont en wat je leuk vindt.',tr:'Kendin hakkında dört cümle yaz: adın, ülken, nerede oturduğun ve neyi sevdiğin.',min:16,need:[['je naam','\\b(ik ben|ik heet|mijn naam)\\b'],['je land','\\buit\\b'],['waar je woont','\\bwoon'],['wat je leuk vindt','leuk|graag|hou']]},
+{lv:1,k:'schrijf',q:'Je kunt vandaag niet naar de les komen. Schrijf een kort bericht aan je docent. Vertel waarom.',tr:'Bugün derse gelemiyorsun. Öğretmenine kısa bir mesaj yaz. Nedenini söyle.',min:12,need:[['een begroeting','hallo|hoi|beste|goede'],['je komt niet','niet'],['de reden','ziek|want|omdat|moet|afspraak|kind']]},
+{lv:2,k:'schrijf',q:'Schrijf een e-mail aan een vriendin. Vertel wat je vorig weekend hebt gedaan. Nodig haar uit om te komen eten. Schrijf ook de dag en de tijd.',tr:'Bir arkadaşına e-posta yaz. Geçen hafta sonu ne yaptığını anlat. Onu yemeğe davet et. Günü ve saati de yaz.',min:35,need:[['een begroeting','hallo|hoi|beste|lieve'],['het weekend in de verleden tijd','\\b(heb|ben|hebben|zijn|was|waren|ging|gingen)\\b'],['de uitnodiging','eten|komen|kom'],['een dag','maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag'],['een tijd','\\buur\\b|half|kwart|\\d']]}],
+spreken:[
+{lv:1,k:'zeg',t:'Goedemorgen, ik woon in Nederland.'},
+{lv:1,k:'vertel',q:'Wie ben je? Vertel iets over jezelf.',tr:'Sen kimsin? Kendin hakkında bir şeyler anlat.',min:12,need:[['je naam','\\b(ik ben|ik heet|mijn naam)\\b'],['meer over jezelf','woon|uit|kinder|getrouwd|jaar']]},
+{lv:1,k:'vertel',q:'Wat eet je graag? Wat drink je graag?',tr:'Ne yemeyi seversin? Ne içmeyi seversin?',min:8,need:[['eten','eet|eten|lekker'],['drinken','drink|thee|koffie|water']]},
+{lv:2,k:'zeg',t:'Ik kan morgen niet komen, omdat ik een afspraak bij de dokter heb.'},
+{lv:2,k:'vertel',q:'Wat heb je gisteren gedaan? Vertel over de hele dag.',tr:'Dün ne yaptın? Bütün günü anlat.',min:25,need:[['de verleden tijd','\\b(heb|ben|was|ging)\\b'],['de volgorde','toen|daarna|dan|eerst|ochtend|middag|avond']]},
+{lv:2,k:'vertel',q:'Je bent ziek. Je belt de huisarts. Wat zeg je?',tr:'Hastasın. Aile hekimini arıyorsun. Ne dersin?',min:18,need:[['wat er is','pijn|ziek|koorts|hoest|keel|hoofd|buik'],['een afspraak vragen','afspraak|komen|langskomen']]}]};
+
+const LESSEN=[
+{id:'s1',titel:'Kennismaken',tr:'Tanışma',woorden:[['de voornaam','ad'],['de achternaam','soyadı'],['het adres','adres'],['de postcode','posta kodu'],['getrouwd','evli'],['de buurvrouw','komşu (kadın)'],['geboren','doğmuş'],['spellen','harflemek']],items:[
+{k:'uitleg',nl:'In een gewone zin staat het werkwoord op plaats 2. In een vraag met ja of nee staat het werkwoord op plaats 1.',tr:'Normal cümlede fiil ikinci sıradadır. Cevabı evet veya hayır olan soruda fiil birinci sıradadır.',ex:[['Ik woon in Nederland.','Hollanda\'da oturuyorum.'],['Woon jij in Nederland?','Hollanda\'da mı oturuyorsun?']]},
+{k:'kies',s:'grammatica',q:'Welke zin is goed?',o:['Waar woon jij?','Waar jij woon?','Waar woont jij?'],w:'Na “waar” komt eerst het werkwoord. Staat “jij” achter het werkwoord? Dan komt er geen -t.',wtr:'“Waar”dan sonra önce fiil gelir. “Jij” fiilden sonra gelirse -t eklenmez.'},
+{k:'typ',s:'grammatica',q:'Zij ___ in Utrecht. (wonen)',a:['woont'],w:'Bij hij en zij (één persoon): woon + t.',wtr:'Hij ve zij (tek kişi) ile: woon + t.'},
+{k:'kies',s:'luisteren',h:['Hallo, ik ben Anna. Ik ben je nieuwe buurvrouw.','Welkom! Ik heet Zeynep. Ik woon op nummer twaalf.','Leuk! Ik woon op nummer veertien.'],q:'Op welk nummer woont Anna?',o:['14','12','40'],w:'Anna zegt: “Ik woon op nummer veertien.”',wtr:'Anna 14 numarada oturduğunu söylüyor.'},
+{k:'orden',s:'grammatica',a:'Mijn buurvrouw komt uit Turkije',tr:'Komşum Türkiye\'den geliyor.'},
+{k:'zeg',t:'Hallo, ik ben je nieuwe buurvrouw.',tr:'Merhaba, ben senin yeni komşunum.'},
+{k:'vertel',q:'Je ziet een nieuwe buurvrouw. Stel jezelf voor.',tr:'Yeni bir komşu görüyorsun. Kendini tanıt.',min:12,need:[['je naam','\\b(ik ben|ik heet|mijn naam)\\b'],['waar je woont','woon']],m:'Hallo, ik ben Zeynep. Ik woon hier op nummer twaalf. Ik kom uit Turkije. Welkom!'},
+{k:'schrijf',q:'Schrijf een kaartje aan je nieuwe buurvrouw. Zeg wie je bent en waar je woont. Nodig haar uit voor koffie.',tr:'Yeni komşuna bir kart yaz. Kim olduğunu ve nerede oturduğunu söyle. Onu kahveye davet et.',min:18,need:[['een begroeting','hallo|hoi|beste|welkom'],['je naam','\\b(ik ben|ik heet|mijn naam)\\b'],['waar je woont','woon'],['de koffie','koffie|thee']],m:'Hallo buurvrouw,\nWelkom in onze straat! Ik ben Zeynep en ik woon op nummer twaalf. Kom je zaterdag koffie drinken?\nGroetjes, Zeynep'}]},
+{id:'s2',titel:'Mijn dag',tr:'Günüm',woorden:[['opstaan','kalkmak'],['het ontbijt','kahvaltı'],['daarna','ondan sonra'],['vroeg','erken'],['laat','geç'],['schoonmaken','temizlemek'],['halfacht','yedi buçuk'],['kwart voor acht','sekize çeyrek var']],items:[
+{k:'uitleg',nl:'Begint de zin met een tijd? Dan komt eerst het werkwoord en daarna ik, jij of zij. En let op: halfacht is 7.30 uur, niet 8.30 uur.',tr:'Cümle zamanla başlıyorsa önce fiil, sonra ik, jij veya zij gelir. Dikkat: halfacht 7.30 demektir, 8.30 değil.',ex:[['Om acht uur neem ik de bus.','Saat sekizde otobüse biniyorum.'],['Daarna drink ik thee.','Ondan sonra çay içiyorum.']]},
+{k:'kies',s:'luisteren',h:'Ik sta om halfzeven op. Ik ontbijt om zeven uur.',q:'Hoe laat staat de persoon op?',o:['6.30 uur','7.30 uur','7.00 uur'],w:'Halfzeven = een half uur voor zeven = 6.30 uur.',wtr:'Halfzeven = yediye yarım saat var = 6.30.'},
+{k:'orden',s:'grammatica',a:'Daarna maak ik het huis schoon',tr:'Ondan sonra evi temizliyorum.'},
+{k:'typ',s:'grammatica',q:'Ik ___ om zeven uur op. (opstaan)',a:['sta'],w:'Opstaan bestaat uit twee delen: ik sta … op.',wtr:'Opstaan ikiye ayrılır: ik sta … op.'},
+{k:'kies',s:'lezen',t:'Fatma staat vroeg op. Eerst maakt ze ontbijt voor de kinderen. Om kwart voor acht brengt ze de kinderen naar school. Daarna gaat ze naar haar werk.',q:'Wat doet Fatma na de school?',o:['Ze gaat naar haar werk','Ze maakt ontbijt','Ze gaat naar huis'],w:'Er staat: “Daarna gaat ze naar haar werk.”',wtr:'Metinde ondan sonra işe gittiği yazıyor.'},
+{k:'zeg',t:'Om acht uur breng ik de kinderen naar school.',tr:'Saat sekizde çocukları okula götürüyorum.'},
+{k:'vertel',q:'Vertel over jouw ochtend. Gebruik “eerst” en “daarna”.',tr:'Sabahını anlat. “Eerst” ve “daarna” kullan.',min:15,need:[['eerst','eerst'],['daarna','daarna|dan'],['een tijd','uur|half|kwart|vroeg|laat']],m:'Ik sta om zeven uur op. Eerst drink ik thee. Daarna maak ik ontbijt.'},
+{k:'schrijf',q:'Schrijf vijf zinnen over jouw dag. Gebruik twee keer een tijd.',tr:'Günün hakkında beş cümle yaz. İki kez saat kullan.',min:25,need:[['een tijd','uur|half|kwart'],['de volgorde','eerst|daarna|dan'],['de avond of middag','avond|middag']],m:'Ik sta om zeven uur op. Eerst maak ik ontbijt. Om negen uur maak ik het huis schoon. \'s Middags doe ik boodschappen. \'s Avonds kook ik en daarna kijk ik tv.'}]},
+{id:'s3',titel:'Boodschappen doen',tr:'Alışveriş yapmak',woorden:[['de boodschappen','market alışverişi'],['de aanbieding','indirim, kampanya'],['goedkoop','ucuz'],['duur','pahalı'],['pinnen','kartla ödemek'],['de bon','fiş'],['een pond','yarım kilo'],['anders nog iets?','başka bir şey?']],items:[
+{k:'uitleg',nl:'Wil je iets beleefd vragen? Zeg: “Ik wil graag …” of “Mag ik …?” Bij “de”-woorden zeg je deze (hier) en die (daar). Bij “het”-woorden zeg je dit en dat.',tr:'Kibarca bir şey istemek için “Ik wil graag …” veya “Mag ik …?” de. “De” kelimelerinde deze (bu) ve die (şu), “het” kelimelerinde dit (bu) ve dat (şu) kullanılır.',ex:[['Mag ik een pond kaas?','Yarım kilo peynir alabilir miyim?'],['Deze kaas is duur, dat brood is goedkoop.','Bu peynir pahalı, şu ekmek ucuz.']]},
+{k:'kies',s:'grammatica',q:'___ brood is lekker. (het brood, hier)',o:['Dit','Deze','Die'],w:'Het is “het brood”. Dus: dit brood.',wtr:'“Het brood” olduğu için: dit brood.'},
+{k:'kies',s:'luisteren',h:['Zegt u het maar.','Mag ik een pond kaas?','Natuurlijk. Anders nog iets?','Nee, dank u. Kan ik pinnen?'],q:'Hoe wil de klant betalen?',o:['Met de pinpas','Met geld','Later'],w:'De klant vraagt: “Kan ik pinnen?”',wtr:'Müşteri kartla ödeyip ödeyemeyeceğini soruyor.'},
+{k:'typ',s:'woorden',q:'Tomaten kosten vandaag maar € 1. Dat is niet duur, dat is ___.',a:['goedkoop'],w:'Goedkoop is het tegenovergestelde van duur.',wtr:'Goedkoop, duur kelimesinin zıttıdır.'},
+{k:'kies',s:'lezen',t:'AANBIEDING\nDeze week: twee pakken koffie voor € 8.\nEen pak koffie kost normaal € 5.',q:'Hoeveel betaal je voor twee pakken?',o:['€ 8','€ 10','€ 5'],w:'In de aanbieding: twee pakken voor € 8.',wtr:'Kampanyada iki paket 8 euro.'},
+{k:'zeg',t:'Mag ik een pond kaas en een brood?',tr:'Yarım kilo peynir ve bir ekmek alabilir miyim?'},
+{k:'vertel',q:'Je bent op de markt. Vraag twee dingen en vraag de prijs.',tr:'Pazardasın. İki şey iste ve fiyatını sor.',min:12,need:[['beleefd vragen','mag ik|graag'],['de prijs','hoeveel|kost|prijs']],m:'Goedemorgen, mag ik een kilo tomaten en een komkommer? Hoeveel kost dat?'},
+{k:'schrijf',q:'Schrijf een bericht aan iemand thuis. Vraag of hij of zij drie boodschappen wil kopen.',tr:'Evdeki birine mesaj yaz. Üç şey satın almasını iste.',min:12,need:[['een begroeting','hallo|hoi|hé|dag'],['de vraag','kun|kan|wil'],['kopen','kopen|halen|meenemen|boodschappen']],m:'Hoi, wil je boodschappen doen? We hebben melk, brood en uien nodig. Dank je wel!'}]},
+{id:'s4',titel:'Een afspraak maken',tr:'Randevu almak',woorden:[['de afspraak','randevu'],['de huisarts','aile hekimi'],['de hoofdpijn','baş ağrısı'],['de koorts','ateş'],['langskomen','uğramak'],['misschien','belki'],['afzeggen','iptal etmek'],['omdat','çünkü']],items:[
+{k:'uitleg',nl:'Na kunnen, moeten, willen en mogen komt nog een werkwoord. Dat staat helemaal achteraan. Na “omdat” staat het werkwoord ook achteraan.',tr:'Kunnen, moeten, willen ve mogen ile ikinci fiil cümlenin en sonuna gelir. “Omdat”tan sonra da fiil sona gider.',ex:[['Ik wil een afspraak maken.','Randevu almak istiyorum.'],['Ik bel, omdat ik koorts heb.','Arıyorum, çünkü ateşim var.']]},
+{k:'orden',s:'grammatica',a:'Ik kan morgen niet komen',tr:'Yarın gelemem.'},
+{k:'kies',s:'grammatica',q:'Ik blijf thuis, omdat ___.',o:['ik ziek ben','ik ben ziek','ben ik ziek'],w:'Na “omdat” gaat het werkwoord naar het einde.',wtr:'“Omdat”tan sonra fiil sona gider.'},
+{k:'kies',s:'luisteren',h:['Huisartsenpraktijk, goedemorgen.','Goedemorgen. Ik heb al drie dagen hoofdpijn. Kan ik vandaag langskomen?','Vandaag kan niet. Morgen om tien voor half elf?','Ja, dat is goed.'],q:'Hoe laat is de afspraak?',o:['10.20 uur','10.40 uur','11.20 uur'],w:'Half elf is 10.30 uur. Tien minuten eerder is 10.20 uur.',wtr:'Half elf 10.30 demektir. On dakika öncesi 10.20.'},
+{k:'typ',s:'woorden',q:'Mijn hoofd doet pijn. Ik heb ___.',a:['hoofdpijn'],w:'Hoofd + pijn = hoofdpijn. Zo ook: buikpijn, keelpijn.',wtr:'Hoofd + pijn = hoofdpijn. Aynı şekilde: buikpijn, keelpijn.'},
+{k:'zeg',t:'Ik wil graag een afspraak maken met de huisarts.',tr:'Aile hekiminden randevu almak istiyorum.'},
+{k:'vertel',q:'Bel de huisarts. Zeg wie je bent, wat er is en vraag een afspraak.',tr:'Aile hekimini ara. Kim olduğunu ve neyin olduğunu söyle, randevu iste.',min:18,need:[['je naam','\\b(ik ben|met|mijn naam)\\b'],['wat er is','pijn|ziek|koorts|hoest'],['de afspraak','afspraak|langskomen']],m:'Goedemorgen, u spreekt met Zeynep. Ik heb keelpijn en koorts. Kan ik vandaag een afspraak maken?'},
+{k:'schrijf',q:'Je hebt morgen een afspraak, maar je kunt niet. Schrijf een e-mail. Vertel waarom en vraag een nieuwe dag.',tr:'Yarın randevun var ama gidemiyorsun. E-posta yaz. Nedenini söyle ve yeni bir gün iste.',min:22,need:[['een begroeting','beste|geachte|goede|hallo'],['je kunt niet','niet'],['de reden','omdat|want'],['een nieuwe dag','andere|nieuwe|volgende|maandag|dinsdag|woensdag|donderdag|vrijdag']],m:'Beste mevrouw,\nIk heb morgen een afspraak, maar ik kan niet komen, omdat mijn zoon ziek is. Kan ik een nieuwe afspraak maken voor volgende week?\nMet vriendelijke groet, Zeynep'}]},
+{id:'s5',titel:'Gisteren',tr:'Dün',woorden:[['gisteren','dün'],['vorige week','geçen hafta'],['gewerkt','çalıştı (werken)'],['gemaakt','yaptı (maken)'],['gegaan','gitti (gaan)'],['gegeten','yedi (eten)'],['bezoeken','ziyaret etmek'],['gezellig','keyifli, hoş']],items:[
+{k:'uitleg',nl:'Praat je over gisteren? Gebruik hebben of zijn + ge-werkwoord. Het ge-woord staat achteraan. Bij gaan en komen gebruik je zijn.',tr:'Dünü anlatırken hebben veya zijn + ge’li fiil kullan. Ge’li kelime sona gelir. Gaan ve komen ile zijn kullanılır.',ex:[['Ik heb soep gemaakt.','Çorba yaptım.'],['Wij zijn naar de markt gegaan.','Pazara gittik.']]},
+{k:'kies',s:'grammatica',q:'Ik ___ gisteren naar mijn zus gegaan.',o:['ben','heb','is'],w:'Gaan gebruikt zijn: ik ben gegaan.',wtr:'Gaan fiili zijn ile kullanılır: ik ben gegaan.'},
+{k:'typ',s:'grammatica',q:'Wij hebben gisteren vis ___. (eten)',a:['gegeten'],w:'Eten – gegeten. Dit woord moet je leren.',wtr:'Eten – gegeten. Bu kelime ezberlenmeli.'},
+{k:'orden',s:'grammatica',a:'Gisteren heb ik soep gemaakt',tr:'Dün çorba yaptım.'},
+{k:'kies',s:'luisteren',h:'Zaterdag hebben we mijn zus bezocht. We hebben samen gegeten. Zondag ben ik thuisgebleven, want ik was moe.',q:'Wat deed de persoon op zondag?',o:['Thuisblijven','De zus bezoeken','Werken'],w:'“Zondag ben ik thuisgebleven, want ik was moe.”',wtr:'Pazar günü yorgun olduğu için evde kaldı.'},
+{k:'zeg',t:'Gisteren ben ik naar de markt gegaan.',tr:'Dün pazara gittim.'},
+{k:'vertel',q:'Wat heb je gisteren gedaan? Noem drie dingen.',tr:'Dün ne yaptın? Üç şey söyle.',min:18,need:[['heb of ben','\\b(heb|ben)\\b'],['een ge-woord','\\b\\w*ge\\w{3,}'],['de volgorde','eerst|daarna|toen|ochtend|middag|avond']],m:'Gisteren heb ik eerst gewerkt. Daarna ben ik naar de markt gegaan. \'s Avonds heb ik soep gemaakt.'},
+{k:'schrijf',q:'Schrijf over jouw vorige weekend. Wat heb je gedaan? Met wie? Hoe was het?',tr:'Geçen hafta sonunu yaz. Ne yaptın? Kiminle? Nasıldı?',min:25,need:[['heb of ben','\\b(heb|ben|hebben|zijn)\\b'],['met wie','\\bmet\\b'],['hoe het was','\\bwas\\b|gezellig|leuk']],m:'Vorige zaterdag ben ik met mijn man naar het park gegaan. We hebben daar gegeten. Zondag heb ik mijn zus gebeld. Het was een gezellig weekend.'}]}];
+
+const WEKEN=['Kennismaken, mijn dag, winkelen, afspraken','Familie en vrienden','Wonen en het huis','Eten en koken','Winkelen en kleding','Reizen met bus en trein','De weg vragen','Gezondheid en de huisarts','Apotheek en tandarts','Herhalen en tussentoets','School en kinderen','Praten met de juf of meester','Het weer en de seizoenen','Vrije tijd en sport','Feesten en uitnodigen','Bellen en afspraken verzetten','Post en brieven lezen','De gemeente en formulieren','Bank, geld en verzekering','Herhalen en tussentoets','Werk zoeken','Solliciteren','Praten op het werk','Vertellen over vroeger','Plannen voor de toekomst','Je mening geven','Problemen oplossen en klagen','Nederland: regels en gewoontes','Oefenen voor A2','Eindtoets A2'];
+
+/* ---------- OPSLAG ---------- */
+const KEY='mijn-nederlands-v1',LEEG={v:1,start:null,test:{},toetsen:[],lessen:{},woorden:{},vaard:{},dagen:{},teksten:[],pakket:[],tempo:.85,run:null};
+let S,opslagOk=true;
+try{S={...structuredClone(LEEG),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){S=structuredClone(LEEG);opslagOk=false}
+const bewaar=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));opslagOk=true}catch(e){opslagOk=false}};
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const dag=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const datum=s=>new Date(s+'T12:00:00'),plus=(s,n)=>{const d=datum(s);d.setDate(d.getDate()+n);return dag(d)};
+const kort=s=>datum(s).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+const schud=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pct=x=>Math.round(x*100),norm=s=>String(s).toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+const lessen=()=>[...LESSEN,...S.pakket],vandaag=()=>S.dagen[dag()]||(S.dagen[dag()]={});
+const NAAM={lezen:['Lezen','Okuma'],luisteren:['Luisteren','Dinleme'],schrijven:['Schrijven','Yazma'],spreken:['Spreken','Konuşma'],woorden:['Woorden','Kelimeler'],grammatica:['Grammatica','Dil bilgisi']};
+
+/* ---------- STEM EN MICROFOON ---------- */
+let stem=null;const synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const zoekStem=()=>{if(!synth)return;const v=synth.getVoices().filter(v=>/^nl([-_]|$)/i.test(v.lang));stem=v.find(x=>/natural/i.test(x.name)&&/NL/.test(x.lang))||v.find(x=>/NL/.test(x.lang))||v[0]||null;const w=$('#geenstem');if(w)w.hidden=!!stem};
+if(synth){zoekStem();synth.addEventListener?.('voiceschanged',zoekStem)}
+function spreek(t,r=S.tempo){if(!synth||!stem)return;synth.cancel();[].concat(t).forEach((x,i)=>{const u=new SpeechSynthesisUtterance(x);u.voice=stem;u.lang=stem.lang;u.rate=r;u.pitch=i%2?.85:1;synth.speak(u)})}
+let rec=null;
+function stopMic(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}}
+
+/* ---------- OEFENINGEN ---------- */
+let R=null; // {soort,id,items,i,res,titel}
+let U={};   // tijdelijke stand van één vraag
+function start(soort,id,titel,items){R={soort,id,titel,items,i:0,res:[]};nieuw();S.run=R;bewaar();toon()}
+function nieuw(){stopMic();synth?.cancel();const x=R.items[R.i];U={klaar:false,tekst:''};if(x?.o)U.o=schud(x.o);if(x?.k==='orden'){const w=x.a.split(' ');do U.pot=schud(w.map((t,n)=>({t,n})));while(w.length>2&&U.pot.every((p,n)=>p.n===n));U.zin=[]}}
+const toets=()=>R.soort==='test';
+function nakijken(x,txt){const n=txt.trim().split(/\s+/).filter(Boolean).length,l=txt.toLowerCase();
+ const mist=x.need.filter(([,r])=>!new RegExp(r,'i').test(l)).map(a=>a[0]),tips=[];
+ if(x.k==='schrijf'&&n){if(txt.split(/[.!?]\s+|\n/).some(z=>/^\s*[a-z]/.test(z)))tips.push(['Begin elke zin met een hoofdletter.','Her cümleye büyük harfle başla.']);
+  if(!/[.!?]/.test(txt))tips.push(['Zet een punt aan het einde van een zin.','Cümlenin sonuna nokta koy.']);
+  if(/\bik (woont|heeft|gaat|komt|werkt|heb ge\w+ ge\w+)\b/i.test(txt))tips.push(['Kijk naar het werkwoord bij “ik”: ik woon, ik heb, ik ga, ik kom, ik werk.','“Ik” ile fiile dikkat et: ik woon, ik heb, ik ga, ik kom, ik werk.']);
+  if(/\b(omdat|want) (ik|hij|zij|ze|wij|we) (ben|heb|is|heeft|zijn|hebben|moet|kan)\b/i.test(txt)&&/omdat (ik|hij|zij|ze|wij|we) (ben|heb|is|heeft|zijn|hebben|moet|kan) \w/i.test(txt))tips.push(['Na “omdat” gaat het werkwoord naar het einde: omdat ik ziek ben.','“Omdat”tan sonra fiil sona gider: omdat ik ziek ben.']);}
+ if(n<x.min)tips.push([`Probeer iets meer te vertellen: ongeveer ${x.min} woorden. Je hebt er nu ${n}.`,`Biraz daha anlat: yaklaşık ${x.min} kelime. Şimdi ${n} kelime var.`]);
+ return{p:n?.5*Math.min(1,n/x.min)+.5*(x.need.length-mist.length)/x.need.length:0,mist,tips}}
+function gelijk(a,b){a=norm(a).split(' ');b=norm(b).split(' ');const m=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));a.forEach((x,i)=>b.forEach((y,j)=>m[i+1][j+1]=x===y?m[i][j]+1:Math.max(m[i][j+1],m[i+1][j])));return m[a.length][b.length]/a.length}
+const SK={zeg:'spreken',vertel:'spreken',schrijf:'schrijven',orden:'grammatica'};
+function klaar(p,extra={}){if(U.klaar)return;stopMic();const x=R.items[R.i];U.klaar=true;U.p=p;Object.assign(U,extra);
+ const s=toets()?R.id:x.s||SK[x.k];R.res.push({i:R.i,p,s,lv:x.lv,antw:U.antw??U.tekst??'',zelf:!!extra.zelf});
+ if(s&&!toets()){const v=S.vaard[s]||(S.vaard[s]=[]);v.push(p);if(v.length>20)v.shift()}
+ if(x.woord){const w=S.woorden[x.woord]||(S.woorden[x.woord]={b:0});w.b=p?Math.min(5,w.b+1):0;w.op=plus(dag(),[0,1,3,7,14,30][w.b]||1)}
+ if((x.k==='schrijf'||x.k==='vertel')&&U.tekst)S.teksten.push({d:dag(),v:x.q,t:U.tekst,s,p});
+ bewaar();if(toets())verder();else toon()}
+function verder(){R.i++;if(R.i>=R.items.length)return einde();nieuw();bewaar();toon()}
+function einde(){const r=R;R=null;S.run=null;stopMic();synth?.cancel();const g=r.res.filter(x=>x.s),gem=g.length?g.reduce((a,x)=>a+x.p,0)/g.length:1,v=vandaag();
+ if(r.soort==='test'){const f=lv=>{const q=r.res.filter(x=>x.lv===lv);return q.reduce((a,x)=>a+x.p,0)/q.length};S.test[r.id]={a1:f(1),a2:f(2),zelf:r.res.some(x=>x.zelf),antw:r.res};
+  if(Object.keys(TEST).every(k=>S.test[k])){S.toetsen.push({d:dag(),uitslag:structuredClone(S.test)});if(!S.start)S.start=dag()}bewaar();return ga('test')}
+ if(r.soort==='les'){S.lessen[r.id]={d:dag(),p:gem};v.les=r.id;const l=lessen().find(x=>x.id===r.id);l.woorden.forEach(([n])=>S.woorden[n]||(S.woorden[n]={b:0,op:plus(dag(),1)}))}
+ if(r.soort==='woorden')v.woorden=true;if(r.soort==='extra')v.extra=true;if(r.soort==='nogeens')v.nogeens=true;
+ bewaar();klaarScherm(r,gem)}
+function klaarScherm(r,p){scherm='vandaag';teken();$('#main').innerHTML=`<h2>${p>=.8?'Heel goed gedaan!':p>=.55?'Goed gewerkt!':'Goed dat je hebt geoefend.'}</h2><p class="tr">${p>=.55?'Aferin!':'Çalıştığın için aferin.'}</p><div class="groot">${pct(p)}%</div><p>${esc(r.titel)} is klaar. ${p<.55?'Dit was moeilijk. Morgen herhalen we het rustig.':p<.8?'De foutjes komen later terug.':'Je kunt verder met de volgende stap.'}</p><p class="tr">${p<.55?'Bu zordu. Yarın sakin sakin tekrar edeceğiz.':p<.8?'Hatalar sonra tekrar gelecek.':'Sonraki adıma geçebilirsin.'}</p><button class="knop" data-a="ga" data-v="vandaag">Terug naar vandaag</button>`}
+
+const luisterknop=(t,l='Luister')=>`<button class="knop" data-a="hoor">${l}</button><button class="knop wit" data-a="hoortraag">Langzaam</button>`;
+function oefening(){const x=R.items[R.i],k=U.klaar;let h=`<div class="rij" style="margin-top:0;justify-content:space-between"><span>${esc(R.titel)} · ${R.i+1} van ${R.items.length}</span><button class="knop wit" data-a="stop">Stoppen</button></div><div class="balk"><i style="width:${R.i/R.items.length*100}%"></i></div>`;
+ if(x.k==='uitleg')return h+`<h2>Uitleg</h2><p style="font-size:21px">${esc(x.nl)}</p><p class="tr">${esc(x.tr)}</p>${x.ex.map(([a,b])=>`<div class="tekst"><b>${esc(a)}</b>\n<span class="tr">${esc(b)}</span></div>`).join('')}<div class="rij">${luisterknop()}<button class="knop" data-a="verder">Ik snap het</button></div>`;
+ if(x.k==='kaart')return h+`<p>Nieuw woord <span class="tr">Yeni kelime</span></p><div class="groot">${esc(x.nl)}</div><p style="font-size:24px" class="tr">${esc(x.tr)}</p><p>Luister en zeg het woord hardop. <span class="tr">Dinle ve yüksek sesle söyle.</span></p><div class="rij">${luisterknop()}<button class="knop" data-a="verder">Volgende</button></div>`;
+ if(x.t&&x.k==='kies')h+=`<div class="tekst">${esc(x.t)}</div>`;
+ if(x.h){h+=`<div class="rij">${luisterknop()}</div>`;const tekst=[].concat(x.h).map(esc).join('\n');h+=`<div id="geenstem" ${stem?'hidden':''}><p>Deze computer heeft nog geen Nederlandse stem. Laat iemand deze tekst voorlezen. <span class="tr">Birisi bu metni sana okusun.</span></p><details><summary>Tekst om voor te lezen</summary><div class="tekst">${tekst}</div></details></div>`;if(k)h+=`<div class="tekst">${tekst}</div>`}
+ if(x.k==='kies'){h+=`<div class="vraag">${esc(x.q)}</div><div class="opties">${U.o.map((o,n)=>`<button data-a="kies" data-v="${n}" ${k?'disabled':''} class="${k?(o===x.o[0]?'juist':o===U.antw?'mis':''):''}">${esc(o)}</button>`).join('')}${k?'':`<button data-a="weetniet">Ik weet het niet <span class="tr">Bilmiyorum</span></button>`}</div>`}
+ if(x.k==='typ')h+=`<div class="vraag">${esc(x.q)}</div><p class="tr">Eksik kelimeyi yaz.</p><input type="text" id="in" autocomplete="off" spellcheck="false" aria-label="Jouw antwoord" value="${esc(U.tekst)}" ${k?'disabled':''}>`;
+ if(x.k==='orden')h+=`<div class="vraag">Maak een goede zin.</div><p class="tr">${esc(x.tr)}</p><div class="woorden zin">${U.zin.map((w,n)=>`<button data-a="terug" data-v="${n}">${esc(w.t)}</button>`).join('')}</div><div class="woorden">${U.pot.map((w,n)=>`<button data-a="leg" data-v="${n}">${esc(w.t)}</button>`).join('')}</div>`;
+ if(x.k==='zeg')h+=`<div class="vraag">Luister en zeg na.</div><p class="tr">Dinle ve tekrar et.${x.tr?' '+esc(x.tr):''}</p><div class="tekst">${esc(x.t)}</div><div class="rij">${luisterknop()}</div>`;
+ if(x.k==='vertel'||x.k==='schrijf')h+=`<div class="vraag">${esc(x.q)}</div><p class="tr">${esc(x.tr)}</p>`;
+ if(x.k==='schrijf')h+=`<textarea id="in" aria-label="Jouw tekst" spellcheck="false" ${k?'disabled':''}>${esc(U.tekst)}</textarea>`;
+ if((x.k==='zeg'||x.k==='vertel')&&!k){h+=SR&&!U.micfout?`<div class="rij"><button class="knop" data-a="mic">${rec?'Klaar met spreken':'Begin met spreken'}</button><span class="tr">${rec?'Seni dinliyorum…':'Düğmeye bas ve konuş.'}</span></div>`:'';
+  h+=`<p id="gehoord">${U.tekst?'Ik hoorde: <b>'+esc(U.tekst)+'</b>':''}</p>`;
+  if(U.micfout)h+=`<div class="coach"><p>De microfoon werkt nu niet. Zeg het hardop en kies zelf hoe het ging.</p><p class="tr">Mikrofon şu an çalışmıyor. Yüksek sesle söyle ve nasıl gittiğini seç.</p></div>`;
+  if(U.micfout||!SR)h+=`<div class="rij">${[['Goed gelukt','İyi',1],['Een beetje','Biraz',.5],['Niet gelukt','Olmadı',0]].map(a=>`<button class="knop wit" data-a="zelf" data-v="${a[2]}">${a[0]} <span class="tr">${a[1]}</span></button>`).join('')}</div>`}
+ if(!k){if(['typ','orden','schrijf'].includes(x.k)||((x.k==='zeg'||x.k==='vertel')&&U.tekst&&!rec))h+=`<div class="rij"><button class="knop" data-a="klaar">${toets()?'Volgende':'Kijk na'}</button></div>`;
+  if(['schrijf','vertel','zeg'].includes(x.k))h+=`<button class="knop wit" data-a="weetniet">Dit kan ik nog niet <span class="tr">Bunu henüz yapamıyorum</span></button>`}
+ else h+=feedback(x);
+ return h}
+function feedback(x){const ok=U.p>=.75;let h=`<div class="fb ${ok?'':'nee'}" role="status"><p><b>${U.p>=.95?'Goed!':ok?'Bijna helemaal goed.':U.p>=.4?'Goed begin.':'Nog niet goed. Dat geeft niet.'}</b></p>`;
+ if(x.k==='typ'&&!ok)h+=`<p>Het goede antwoord is: <b>${esc(x.a[0])}</b></p>`;if(x.k==='orden'&&!ok)h+=`<p>De goede zin is: <b>${esc(x.a)}.</b></p>`;
+ if(x.w)h+=`<p>${esc(x.w)}</p><p class="tr">${esc(x.wtr)}</p>`;
+ if(x.k==='zeg'&&U.tekst)h+=`<p>Ik hoorde: “${esc(U.tekst)}”</p>`+(ok?'':'<p>Luister nog een keer langzaam en zeg de zin in kleine stukjes. <span class="tr">Yavaş dinle ve cümleyi parça parça söyle.</span></p>');
+ if(U.mist?.length)h+=`<p>Dit mist nog: ${U.mist.map(esc).join(', ')}. <span class="tr">Bunlar eksik.</span></p>`;
+ (U.tips||[]).forEach(([a,b])=>h+=`<p>${esc(a)} <span class="tr">${esc(b)}</span></p>`);
+ h+='</div>';if(x.m)h+=`<h3>Zo kan het ook</h3><p class="tr">Örnek cevap. Kendi cevabınla karşılaştır.</p><div class="tekst">${esc(x.m)}</div><button class="knop wit" data-a="hoorm">Luister naar het voorbeeld</button>`;
+ return h+`<div class="rij"><button class="knop" data-a="verder" id="vd">Volgende</button>${U.p<.75?'<button class="knop wit" data-a="opnieuw">Nog een keer</button>':''}</div>`}
+function mic(){if(rec){const r=rec;r.stop();return}const r=new SR();let vast=U.tekst?U.tekst+' ':'';rec=r;r.lang='nl-NL';r.interimResults=true;r.continuous=R.items[R.i].k==='vertel';if(!r.continuous)vast='';synth?.cancel();
+ r.onresult=e=>{if(rec!==r)return;U.tekst=(vast+[...e.results].map(q=>q[0].transcript.trim()).join(' ')).trim();const g=$('#gehoord');if(g)g.textContent='Ik hoorde: '+U.tekst};
+ r.onerror=e=>{if(rec===r&&!['no-speech','aborted'].includes(e.error))U.micfout=true};
+ r.onend=()=>{if(rec===r){rec=null;toon()}};try{r.start()}catch(e){rec=null;U.micfout=true}toon()}
+
+/* ---------- SCHERMEN ---------- */
+let scherm='vandaag';const NAV=[['vandaag','Vandaag','Bugün'],['test','Niveautest','Seviye testi'],['planning','Planning','Plan'],['voortgang','Voortgang','İlerleme'],['instel','Instellingen','Ayarlar']];
+const niveau=u=>u.a1<.5?'begin A1':u.a1<.8?'A1, nog niet stevig':u.a2<.4?'A1':u.a2<.75?'A1, op weg naar A2':'A2';
+const zwak=()=>{const m=Object.entries(S.vaard).filter(([,v])=>v.length>=2).map(([k,v])=>[k,v.reduce((a,b)=>a+b)/v.length]).sort((a,b)=>a[1]-b[1]);if(m[0])return m[0];const l=S.toetsen.at(-1);return l?Object.entries(l.uitslag).map(([k,u])=>[k,(u.a1+u.a2)/2]).sort((a,b)=>a[1]-b[1])[0]:null};
+const teDoen=()=>Object.keys(S.woorden).filter(w=>S.woorden[w].op<=dag());
+const volgende=()=>lessen().find(l=>!S.lessen[l.id]);
+const laatsteFb=()=>Object.keys(S.dagen).filter(d=>d<dag()&&S.dagen[d].fb).sort().at(-1);
+function taken(){const v=vandaag(),t=[],w=teDoen(),n=volgende(),lf=laatsteFb(),z=zwak();
+ const vorig=lf&&S.dagen[lf],zwaar=vorig&&vorig.fb.m==='moeilijk'&&vorig.les;
+ if(w.length||v.woorden)t.push({a:'woorden',t:'Woorden herhalen',tr:'Kelime tekrarı',p:v.woorden?'':`${Math.min(12,w.length)} woorden, ongeveer 5 minuten`,af:v.woorden});
+ if(zwaar||v.nogeens)t.push({a:'nogeens',v:vorig?.les,t:'Nog een keer: de vorige les',tr:'Önceki dersi tekrar',p:'Je vond deze les moeilijk. We doen hem rustig opnieuw.',af:v.nogeens});
+ if(v.les){const l=lessen().find(x=>x.id===v.les);t.push({t:'Les: '+(l?.titel||''),tr:l?.tr,p:'',af:true})}
+ else if(n)t.push({a:'les',v:n.id,t:'Les: '+n.titel,tr:n.tr,p:'Ongeveer 25 minuten: woorden, uitleg, luisteren, spreken en schrijven'});
+ if(z&&Object.keys(S.lessen).length)t.push({a:'extra',v:z[0],t:'Extra oefenen: '+NAAM[z[0]][0].toLowerCase(),tr:NAAM[z[0]][1],p:'Dit is nu je moeilijkste onderdeel. Ongeveer 5 minuten',af:v.extra});
+ return t}
+function coach(){const lf=laatsteFb(),f=lf&&S.dagen[lf].fb,z=zwak();
+ if(!S.toetsen.length)return['Welkom! Eerst wil ik weten wat je al kunt. Doe rustig de niveautest. Fouten maken mag.','Hoş geldin! Önce neler bildiğini görmek istiyorum. Seviye testini sakin sakin yap. Hata yapabilirsin.'];
+ if(f?.m==='moeilijk')return['De vorige keer was moeilijk. Daarom praat ik langzamer en herhalen we eerst.','Geçen sefer zordu. Bu yüzden daha yavaş konuşuyorum ve önce tekrar yapıyoruz.'];
+ if(f?.m==='makkelijk')return['De vorige keer was makkelijk voor jou. Mooi! Probeer vandaag langere zinnen te maken.','Geçen sefer sana kolay geldi. Güzel! Bugün daha uzun cümleler kurmayı dene.'];
+ return z?[`Goed dat je er bent. Vandaag let ik extra op ${NAAM[z[0]][0].toLowerCase()}.`,`İyi ki geldin. Bugün özellikle şuna dikkat ediyoruz: ${NAAM[z[0]][1].toLowerCase()}.`]:['Goed dat je er bent. Begin bij de eerste taak.','İyi ki geldin. İlk görevle başla.']}
+const V={
+vandaag(){const c=coach(),v=vandaag();let h=`<h2>${new Date().toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})}</h2><div class="coach"><p>${c[0]}</p><p class="tr">${c[1]}</p></div>`;
+ if(S.run)h+=`<div class="taak"><div><b>Ga verder: ${esc(S.run.titel)}</b><p class="tr">Kaldığın yerden devam et</p></div><button class="knop" data-a="hervat">Verder</button></div>`;
+ if(!S.toetsen.length)return h+`<div class="rij"><button class="knop" data-a="ga" data-v="test">Naar de niveautest</button></div>`;
+ h+=taken().map(t=>`<div class="taak"><div><b>${esc(t.t)}</b> <span class="tr">${esc(t.tr)}</span><p>${esc(t.p)}</p></div>${t.af?'<span class="af">Klaar</span>':`<button class="knop" data-a="${t.a}" data-v="${esc(t.v||'')}">Begin</button>`}</div>`).join('');
+ if(!volgende())h+=`<p style="margin-top:20px">Alle lessen die nu in het programma staan zijn klaar. Er zijn nieuwe lessen nodig. <span class="tr">Şu anki dersler bitti. Yeni dersler gerekiyor.</span></p>`;
+ h+=`<h3>Hoe ging het vandaag?</h3><p class="tr">Bugün nasıl geçti? Cevabına göre yarını ayarlıyorum. Türkçe de yazabilirsin.</p><div class="rij">${[['makkelijk','Te makkelijk','Çok kolay'],['goed','Precies goed','Tam uygun'],['moeilijk','Te moeilijk','Çok zor']].map(a=>`<button class="knop ${v.fb?.m===a[0]?'':'wit'}" data-a="fb" data-v="${a[0]}" aria-pressed="${v.fb?.m===a[0]}">${a[1]} <small>${a[2]}</small></button>`).join('')}</div><textarea id="fbt" style="min-height:90px" aria-label="Wat was moeilijk?" placeholder="Wat was moeilijk? / Ne zordu?">${esc(v.fb?.t)}</textarea><p id="fbs" class="af" role="status">${v.fb?.m?'Opgeslagen':''}</p>`;return h},
+test(){const l=S.toetsen.at(-1),af=Object.keys(TEST).every(k=>S.test[k]);let h=`<h2>Niveautest</h2><p>Vier korte delen, samen ongeveer 40 minuten. Doe het alleen, zonder hulp. Je mag tussendoor stoppen.</p><p class="tr">Dört kısa bölüm, toplam yaklaşık 40 dakika. Yardım almadan, tek başına yap. Ara verebilirsin.</p>`;
+ h+=Object.keys(TEST).map(k=>{const u=S.test[k];return`<div class="taak"><div><b>${NAAM[k][0]}</b> <span class="tr">${NAAM[k][1]}</span><p>${u?'Niveau: <b>'+niveau(u)+'</b>'+(u.zelf?' (zelf beoordeeld)':''):TEST[k].length+' vragen'}</p></div>${u?'<span class="af">Klaar</span>':`<button class="knop" data-a="test" data-v="${k}">Begin</button>`}</div>`}).join('');
+ if(af)h+=`<div class="coach"><p>De test is klaar. Dit is een schatting, geen officieel examen. Lezen en luisteren zijn precies nagekeken. Bij schrijven en spreken kijkt het programma naar de lengte en de inhoud, niet naar elke fout.</p><p class="tr">Test bitti. Bu bir tahmindir, resmî sınav değildir. Yazma ve konuşmada program her hatayı görmez.</p></div><div class="rij"><button class="knop" data-a="ga" data-v="vandaag">Begin met leren</button><button class="knop wit" data-a="hertest">Test opnieuw doen</button></div>`;return h},
+planning(){if(!S.start)return`<h2>Planning</h2><p>Doe eerst de niveautest. Daarna begint je planning van 30 weken.</p><p class="tr">Önce seviye testini yap. Sonra 30 haftalık planın başlar.</p><button class="knop" data-a="ga" data-v="test">Naar de niveautest</button>`;
+ const nu=Math.floor((datum(dag())-datum(S.start))/6048e5+.01),af=lessen().filter(l=>S.lessen[l.id]).length;let moet=0;for(let d=S.start;d<dag();d=plus(d,1))if(datum(d).getDay()%6)moet++;const achter=Math.min(moet,lessen().length)-af;
+ return`<h2>In 30 weken naar A2</h2><p>Van ${kort(S.start)} tot ${kort(plus(S.start,209))}. Vijf dagen per week, ongeveer 40 minuten per dag.</p><p class="tr">Haftada beş gün, günde yaklaşık 40 dakika.</p><div class="coach"><p>${achter>0?`Je loopt ${achter} ${achter===1?'les':'lessen'} achter. Doe er deze week een extra.`:'Je ligt op schema.'}</p><p class="tr">${achter>0?`${achter} ders geridesin. Bu hafta fazladan ders yap.`:'Plana uygun gidiyorsun.'}</p></div>
+ <h3>Lessen in het programma</h3>${lessen().map(l=>`<div class="taak"><div><b>${esc(l.titel)}</b> <span class="tr">${esc(l.tr)}</span><p>${S.lessen[l.id]?pct(S.lessen[l.id].p)+'% goed op '+kort(S.lessen[l.id].d):'Nog niet gedaan'}</p></div><button class="knop wit" data-a="les" data-v="${esc(l.id)}">${S.lessen[l.id]?'Opnieuw':'Openen'}</button></div>`).join('')}
+ <h3>Alle weken</h3><p>De thema's vanaf week 2 zijn een voorstel. De lessen komen erbij als het lesmateriaal verwerkt is.</p><table><thead><tr><th>Week</th><th>Vanaf</th><th>Thema</th></tr></thead><tbody>${WEKEN.map((t,i)=>`<tr class="${i===nu?'nu':''}"><td>${i+1}</td><td>${kort(plus(S.start,i*7))}</td><td>${t}</td></tr>`).join('')}</tbody></table>`},
+voortgang(){const ds=Object.keys(S.dagen).filter(d=>S.dagen[d].les||S.dagen[d].woorden||S.dagen[d].extra||S.dagen[d].nogeens),ken=Object.values(S.woorden).filter(w=>w.b>=3).length;
+ return`<h2>Voortgang</h2><p>${ds.length} ${ds.length===1?'dag':'dagen'} geoefend, ${Object.keys(S.lessen).length} van ${lessen().length} lessen gedaan, ${ken} van ${Object.keys(S.woorden).length} woorden goed onthouden.</p><h3>Hoe goed gaat elk onderdeel?</h3>${Object.keys(NAAM).map(k=>{const v=S.vaard[k],p=v?.length?v.reduce((a,b)=>a+b)/v.length:null;return`<div class="meter"><span>${NAAM[k][0]}</span><div class="balk"><i style="width:${p===null?0:pct(p)}%"></i></div><span>${p===null?'–':pct(p)+'%'}</span></div>`}).join('')}<p class="tr">Son 20 cevabına göre.</p>
+ ${S.toetsen.length?`<h3>Niveautests</h3><table><thead><tr><th>Datum</th>${Object.keys(TEST).map(k=>`<th>${NAAM[k][0]}</th>`).join('')}</tr></thead><tbody>${S.toetsen.map(t=>`<tr><td>${kort(t.d)}</td>${Object.keys(TEST).map(k=>`<td>${niveau(t.uitslag[k])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+ <h3>Jouw teksten</h3>${S.teksten.length?S.teksten.slice(-15).reverse().map(t=>`<p><b>${kort(t.d)}</b> ${esc(t.v)}</p><div class="tekst">${esc(t.t)}</div>`).join(''):'<p>Hier komen de teksten die je schrijft en vertelt.</p>'}`},
+instel(){return`<h2>Instellingen</h2><h3>Stem</h3><p>${stem?'Stem: '+esc(stem.name):'Er is geen Nederlandse stem gevonden. Open dit programma in Microsoft Edge met internet aan. Helpt dat niet? Voeg in Windows een Nederlandse stem toe bij Instellingen, Tijd en taal, Spraak.'}</p><div class="rij">${[[.7,'Langzaam'],[.85,'Rustig'],[1,'Normaal']].map(a=>`<button class="knop ${S.tempo===a[0]?'':'wit'}" data-a="tempo" data-v="${a[0]}">${a[1]}</button>`).join('')}</div>
+ <h3>Voortgang bewaren</h3><p>Alles staat alleen in deze browser op deze computer. Maak elke week een back-up. Met dat bestand kan de begeleider ook zien hoe het gaat.</p><p class="tr">Her şey sadece bu bilgisayarda kayıtlı. Her hafta yedek al.</p><div class="rij"><button class="knop" data-a="backup">Back-up maken</button><button class="knop wit" data-a="open">Back-up of lespakket openen</button></div><p id="melding" role="status"></p>${opslagOk?'':'<p><b>Let op: deze browser kan niets opslaan.</b></p>'}`}};
+function teken(){$('#nav').innerHTML=NAV.map(([k,a,b])=>`<button data-a="ga" data-v="${k}" ${k===scherm&&!R?'aria-current="page"':''}>${a}<small>${b}</small></button>`).join('')}
+function toon(){teken();$('#main').innerHTML=R?oefening():V[scherm]();if(R){const i=$('#in');if(U.klaar)$('#vd')?.focus();else if(i)i.focus()}}
+function ga(k){if(R){stopMic();synth?.cancel();S.run=R;R=null;bewaar()}scherm=k;toon();scrollTo(0,0)}
+
+/* ---------- KNOPPEN ---------- */
+const woordVraag=(nl,tr,alle)=>({k:'kies',s:'woorden',woord:nl,q:`Wat is “${tr}” in het Nederlands?`,o:[nl,...schud(alle.filter(w=>w!==nl)).slice(0,3)],w:`${nl} = ${tr}`,wtr:''});
+const alleWoorden=()=>lessen().flatMap(l=>l.woorden);
+function lesItems(l){const n=l.woorden.map(w=>w[0]);return[...l.woorden.map(([nl,tr])=>({k:'kaart',nl,tr})),...schud(l.woorden).slice(0,5).map(([a,b])=>woordVraag(a,b,n)),...l.items]}
+const A={
+ga:v=>ga(v),stop:()=>ga(R.soort==='test'?'test':'vandaag'),
+hervat(){R=S.run;nieuw();toon()},
+test(v){if(S.run?.soort==='test'&&S.run.id===v)return A.hervat();start('test',v,'Niveautest '+NAAM[v][0].toLowerCase(),TEST[v])},
+hertest(){S.test={};bewaar();toon()},
+les(v){const l=lessen().find(x=>x.id===v);start('les',l.id,l.titel,lesItems(l))},
+nogeens(v){const l=lessen().find(x=>x.id===v);start('nogeens',l.id,l.titel+' (herhaling)',l.items)},
+woorden(){const n=alleWoorden(),m=new Map(n);start('woorden','','Woorden herhalen',schud(teDoen().filter(w=>m.has(w))).slice(0,12).map(w=>woordVraag(w,m.get(w),n.map(x=>x[0]))))},
+extra(v){const g=lessen().filter(l=>S.lessen[l.id]);let it=v==='woorden'?g.flatMap(l=>l.woorden.map(([a,b])=>woordVraag(a,b,l.woorden.map(w=>w[0])))):g.flatMap(l=>l.items.filter(x=>x.k!=='uitleg'&&(x.s||SK[x.k])===v));if(!it.length)it=g.flatMap(l=>l.items.filter(x=>x.k!=='uitleg'));start('extra',v,'Extra oefenen',schud(it).slice(0,5))},
+hoor(){const x=R.items[R.i];spreek(x.h||(x.ex?x.ex.map(e=>e[0]):x.k==='kaart'?x.nl:x.t));if(!stem)geenStem()},
+hoortraag(){const x=R.items[R.i];spreek(x.h||(x.ex?x.ex.map(e=>e[0]):x.k==='kaart'?x.nl:x.t),.6);if(!stem)geenStem()},
+hoorm(){spreek(R.items[R.i].m);if(!stem)geenStem()},
+kies(v){const x=R.items[R.i];U.antw=U.o[v];klaar(U.antw===x.o[0]?1:0)},
+weetniet(){U.antw='(weet niet)';U.tekst='';const x=R.items[R.i];klaar(0,x.need?{mist:[],tips:[['Kijk naar het voorbeeld en probeer het daarna nog een keer.','Örneğe bak, sonra tekrar dene.']]}:{})},
+leg(v){U.zin.push(...U.pot.splice(v,1));toon()},terug(v){U.pot.push(...U.zin.splice(v,1));toon()},
+klaar(){const x=R.items[R.i];if(x.k==='typ'){if(!norm(U.tekst))return;return klaar(x.a.some(a=>norm(a)===norm(U.tekst))?1:0)}
+ if(x.k==='orden'){if(U.pot.length)return;U.antw=U.zin.map(w=>w.t).join(' ');return klaar(U.antw===x.a?1:0)}
+ if(!U.tekst.trim())return;if(x.k==='zeg')return klaar(gelijk(x.t,U.tekst));const n=nakijken(x,U.tekst);klaar(n.p,{mist:n.mist,tips:n.tips})},
+mic,zelf(v){klaar(+v,{zelf:true})},verder,
+opnieuw(){R.res.pop();nieuw();toon()},
+fb(v){const d=vandaag();d.fb={m:v,t:$('#fbt').value};if(v==='moeilijk')S.tempo=.7;bewaar();toon()},
+tempo(v){S.tempo=+v;bewaar();toon();spreek('Zo klinkt mijn stem.')},
+backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({soort:'back-up',...S},null,1)],{type:'application/json'}));a.download='mijn-nederlands-'+dag()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+open(){$('#bestand').click()}};
+function geenStem(){const g=$('#geenstem');if(g){g.hidden=false;return}if($('#ns'))return;$('#main').insertAdjacentHTML('beforeend','<p id="ns">Er is geen Nederlandse stem gevonden. Kijk bij Instellingen. <span class="tr">Hollandaca ses bulunamadı.</span></p>')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+document.addEventListener('input',e=>{if(e.target.id==='in')U.tekst=e.target.value;if(e.target.id==='fbt'){const d=vandaag();d.fb={...d.fb,t:e.target.value};bewaar();$('#fbs').textContent='Opgeslagen'}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='in'&&e.target.type==='text'){e.preventDefault();A.klaar()}});
+$('#bestand').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let m;try{const j=JSON.parse(await f.text());
+ if(j.soort==='lespakket'&&Array.isArray(j.lessen)&&j.lessen.every(l=>l.id&&l.titel&&Array.isArray(l.woorden)&&Array.isArray(l.items))){const ids=new Set(j.lessen.map(l=>l.id));S.pakket=[...S.pakket.filter(l=>!ids.has(l.id)),...j.lessen];m=j.lessen.length+' lessen toegevoegd.'}
+ else if(j.soort==='back-up'&&j.v===1){delete j.soort;S={...structuredClone(LEEG),...j};m='De back-up is teruggezet.'}else throw 0;bewaar()}catch(x){m='Dit bestand past niet bij dit programma.'}toon();$('#melding').textContent=m});
+toon();
+</script></body></html>
